@@ -1,0 +1,2 @@
+residue,isovalue,mep_patch_count_pos,mep_patch_count_neg,mep_patch_area_gini,mep_patch_contrast,mep_sigma,mep_bipolarity,mep_patch_hetero_index,mep_coverage,n_surface_points
+Cym,0.001,1,1,0.4603433362166478,0.21017207347757066,0.06318048471695442,0.16622905200215513,0.25582513454717054,1.0,30058

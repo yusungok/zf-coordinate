@@ -1,0 +1,18 @@
+{
+  "title": "ZF: a fused multiview coordinate for amino acids",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    { "name": "Ok, Yusung" },
+    { "name": "Park, Youngjune" }
+  ],
+  "keywords": [
+    "amino acids",
+    "similarity network fusion",
+    "molecular descriptors",
+    "hydration",
+    "ice recrystallization inhibition",
+    "calcium carbonate nucleation"
+  ],
+  "description": "Software and data for a fused multiview coordinate over the 19 standard amino acids, combining DFT/SMD surface electrostatics, a learned geometric embedding, and molecular dynamics hydration descriptors by similarity network fusion. Includes the coordinate, all descriptor tables, sampled molecular surface points and potentials, DFT-optimized geometries, charge models, encoder weights, a worked cube-to-descriptor example, and a reproduction test suite."
+}

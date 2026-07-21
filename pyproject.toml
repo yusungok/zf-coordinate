@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zf-coordinate"
+version = "1.0.0"
+description = "A fused multiview coordinate for amino acids"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Yusung Ok" },
+    { name = "Youngjune Park" },
+]
+keywords = ["amino acids", "similarity network fusion", "molecular descriptors", "hydration"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = [
+    "numpy==2.3.3",
+    "scipy==1.16.2",
+    "pandas==2.3.2",
+    "scikit-learn==1.7.2",
+]
+
+[project.optional-dependencies]
+encoder = ["torch==2.13.0"]
+geometry = ["rdkit==2026.03.4"]
+full = ["torch==2.13.0", "rdkit==2026.03.4"]
+dev = ["pytest==8.4.2"]
+
+[project.scripts]
+zf = "ZF.cli:main"
+
+[project.urls]
+Repository = "https://github.com/yusungok/zf-coordinate"
+
+[tool.setuptools]
+packages = ["ZF", "ZF.models"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: retrains the encoder; excluded from the default run"]
+addopts = "-m 'not slow' --strict-markers"

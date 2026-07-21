@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "ZF"
+abstract: >-
+  A fused multiview coordinate for amino acids, combining surface electrostatics,
+  molecular geometry, and hydration structure by similarity network fusion.
+authors:
+  - family-names: "Ok"
+    given-names: "Yusung"
+  - family-names: "Park"
+    given-names: "Youngjune"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/yusungok/zf-coordinate"
+keywords:
+  - amino acids
+  - similarity network fusion
+  - molecular descriptors
+  - hydration
+
+doi: "10.5281/zenodo.21464651"
+date-released: "2026-07-21"
