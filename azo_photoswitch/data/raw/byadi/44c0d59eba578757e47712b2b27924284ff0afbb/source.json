@@ -1,0 +1,15 @@
+{
+  "repo": "icredd-cheminfo/Photoswitches",
+  "commit": "44c0d59eba578757e47712b2b27924284ff0afbb",
+  "commit_date": "2024-10-21T16:59:50+09:00",
+  "method": "git clone (anonymous) + git show; GitHub API blocked in this environment",
+  "files": [
+    {
+      "path": "Photoswitches SI/Photoswitch data.xls",
+      "source_url": "https://raw.githubusercontent.com/icredd-cheminfo/Photoswitches/44c0d59eba578757e47712b2b27924284ff0afbb/Photoswitches%20SI/Photoswitch%20data.xls",
+      "bytes": 222720,
+      "sha256": "80b03b4e63976da7a026a7bf0d51f75615573f18f7d355d11a44ededae1faf7e",
+      "note": "full workbook; deleted from repo at 0b0f7ec (Revisions 03-25); last available version"
+    }
+  ]
+}

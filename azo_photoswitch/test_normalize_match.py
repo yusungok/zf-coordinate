@@ -1,0 +1,113 @@
+"""Tests for unit handling, structure mapping, symmetry-aware design enumeration and error propagation.
+Synthetic structures/values appear only here."""
+import unittest
+from math import isclose, log
+
+from azo_map import contexts, map_azo
+from match_cycles import contrast_rank, evaluate
+from normalize_sources import averdunk_smiles, classify_duplicate, ln_k_from_half_life, parse_solvent
+
+
+class Units(unittest.TestCase):
+    def test_half_life_units(self):
+        self.assertTrue(isclose(ln_k_from_half_life(1.0, "h"), ln_k_from_half_life(3600.0, "s")))
+        self.assertTrue(isclose(ln_k_from_half_life(log(2), "s"), 0.0, abs_tol=1e-12))
+        with self.assertRaises(ValueError):
+            ln_k_from_half_life(0.0, "s")
+
+    def test_solvent_temperature_and_rt(self):
+        self.assertEqual(parse_solvent("MeCN at 60C"), ("MeCN", 60.0, "solvent_field"))
+        solv, temp, status = parse_solvent("DMSO, RT")
+        self.assertEqual((solv, temp), ("DMSO", ""))
+        self.assertIn("RT", status)  # RT is never converted to 25 °C
+        self.assertEqual(parse_solvent(float("nan"))[0], "미기재")
+
+    def test_duplicate_unit_conflict(self):
+        k = log(log(2) / 100.0)
+        mk = lambda v: dict(property="ln_k", value_norm=v, value_orig="", meas_id="G")
+        self.assertEqual(classify_duplicate(mk(k), [mk(k)])[0], "same value")
+        self.assertIn("x60", classify_duplicate(mk(k - log(60)), [mk(k)])[0])
+        self.assertIn("x3600", classify_duplicate(mk(k + log(3600)), [mk(k)])[0])
+
+
+class Structure(unittest.TestCase):
+    def test_averdunk_smiles_positions(self):
+        self.assertEqual(map_azo(averdunk_smiles("2;6-Me"))["inchikey"],
+                         map_azo("CCCCCCOc1ccc(cc1)N=Nc1c(C)cccc1C")["inchikey"])
+        self.assertNotEqual(map_azo(averdunk_smiles("2;4;6-Me"))["inchikey"],
+                            map_azo(averdunk_smiles("3;5-Me"))["inchikey"])
+
+    def test_identity_ignores_azo_stereo(self):
+        self.assertEqual(map_azo("c1ccccc1/N=N/c1ccc(C)cc1")["inchikey"], map_azo("c1ccccc1N=Nc1ccc(C)cc1")["inchikey"])
+
+    def test_flags(self):
+        self.assertIn("cyclic_azo_inverted_stability", map_azo("C1Cc2ccccc2N=Nc2ccccc21")["flags"])
+        self.assertIn("azo_hydrazone_tautomer_possible", map_azo("Oc1ccc(N=Nc2ccccc2)cc1")["flags"])
+        self.assertNotIn("azo_hydrazone_tautomer_possible", map_azo("CN(C)c1ccc(N=Nc2ccccc2)cc1")["flags"])
+        self.assertIn("salt_or_charged", map_azo("C[n+]1ccc(N=Nc2ccccc2)cc1.[Cl-]")["flags"])
+
+    def test_single_site_context_is_symmetry_invariant(self):
+        a = {c[1] for c in contexts(map_azo("Cc1ccccc1N=Nc1ccccc1")) if c[0] == 1 and c[2] == ("*C",)}
+        b = {c[1] for c in contexts(map_azo("c1ccccc1N=Nc1cccc(C)c1".replace("cccc(C)c1", "c(C)cccc1"))) if c[0] == 1 and c[2] == ("*C",)}
+        self.assertEqual(a, b)
+
+    def test_symmetric_two_site_context(self):
+        ctx = [c for c in contexts(map_azo("Cc1cc(C)cc(N=Nc2ccccc2)c1")) if c[0] == 2 and c[2] == ("*C", "*C")]
+        self.assertTrue(ctx and ctx[0][4])  # 3,5 pair is label-exchange symmetric -> 3-structure cycle
+
+
+class Designs(unittest.TestCase):
+    def test_symmetric_coefficient_and_rank(self):
+        d = [dict(members=["0", "A", "A", "AB"], coeffs=[1, -1, -1, 1])]
+        self.assertEqual(contrast_rank(d), 1)
+        squares = [dict(members=[a, b, c, e], coeffs=[1, -1, -1, 1]) for a, b, c, e in
+                   [("pg", "qg", "ph", "qh"), ("pg", "qg", "pi", "qi"), ("ph", "qh", "pi", "qi")]]
+        self.assertEqual(contrast_rank(squares), 2)  # third square = difference of the first two
+
+    def test_evaluate_requires_shared_condition(self):
+        from collections import defaultdict
+        vals = {"T2": {"ln_k": defaultdict(dict)}}
+        for m, v in zip("0ABX", (0.0, 1.0, 2.0, 3.5)):
+            vals["T2"]["ln_k"][m][("d", "MeCN")] = [(v, m)]
+        res = evaluate(["0", "A", "B", "X"], [1, -1, -1, 1], vals, "T2", "ln_k")
+        self.assertAlmostEqual(res[0], 0.5)
+        vals["T2"]["ln_k"]["X"] = {("d", "DMSO"): [(3.5, "X")]}
+        self.assertIsNone(evaluate(["0", "A", "B", "X"], [1, -1, -1, 1], vals, "T2", "ln_k"))
+
+
+class PilotStats(unittest.TestCase):
+    def test_minus_two_coefficient(self):
+        from pilot_stats import design_vectors, sigma_ln_k
+        from run_pilot import ROOT, analyze, load
+        index = load(ROOT / "data/averdunk_table1.csv")
+        sym = next(d for d in analyze(index) if d["design"] == "symmetric_3_5_Me")
+        coef = design_vectors(index, sym)
+        self.assertEqual(coef["4f"], -2)
+        expected = ((1.6 / 77.8) ** 2 + 4 * (4.1 / 101.8) ** 2 + (0.8 / 74.8) ** 2) ** 0.5
+        self.assertAlmostEqual(sigma_ln_k(index, coef), expected, places=10)
+
+    def test_square_rank_six(self):
+        from pilot_stats import square_dependence
+        from run_pilot import ROOT, analyze, load
+        index = load(ROOT / "data/averdunk_table1.csv")
+        self.assertEqual(square_dependence(index, analyze(index))["rank"], 6)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class OpticalModel(unittest.TestCase):
+    def test_substituent_classes_and_site_relation(self):
+        from optical_residual_model import site_relation, sub_class
+        self.assertEqual([sub_class(s) for s in ("H", "*F", "*N1CCCC1", "*OC", "*C#N", "*C(=O)OCC", "*CC")],
+                         ["H", "halogen", "N_donor", "O_donor", "acceptor", "acceptor", "alkyl"])
+        self.assertEqual(site_relation("[1*]c1ccc(N=Nc2ccc([2*])cc2)cc1")[0], "cross_ring")
+        self.assertEqual(site_relation("[1*]c1cc([2*])cc(N=Nc2ccccc2)c1")[0], "same_ring")
+
+    def test_ridge_zero_penalty_limit_recovers_mean(self):
+        import numpy as np
+        from optical_residual_model import ridge_fit_predict
+        X = np.zeros((5, 2))
+        y = np.arange(5.0)
+        self.assertTrue(np.allclose(ridge_fit_predict(X, y, np.zeros((2, 2)), 1.0), 2.0))

@@ -1,0 +1,5 @@
+source,panel_id,solvent,thermal_C,band,kinetic_direction,site1_group,site2_group,id,lambda_nm,half_life_h
+Averdunk2026_Table1,"4-OC6H13-azobenzene|site1=2,6-pair|site2=4",MeCN,20.0,E-pipi,Z->E,H,H,4a,347,74.8
+Averdunk2026_Table1,"4-OC6H13-azobenzene|site1=2,6-pair|site2=4",MeCN,20.0,E-pipi,Z->E,H,Me,4j,349,43.0
+Averdunk2026_Table1,"4-OC6H13-azobenzene|site1=2,6-pair|site2=4",MeCN,40.0,E-pipi,Z->E,"2,6-Me2",H,4n,329,722.5
+Averdunk2026_Table1,"4-OC6H13-azobenzene|site1=2,6-pair|site2=4",MeCN,40.0,E-pipi,Z->E,"2,6-Me2",Me,4o,335,1008.9

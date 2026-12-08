@@ -1,0 +1,50 @@
+{
+  "repo": "icredd-cheminfo/Photoswitches",
+  "commit": "0b0f7ec474e87b0d027750bb74cb0aa101b9df29",
+  "commit_date": "2025-03-10T13:24:02+09:00",
+  "method": "git clone (anonymous) + git show; GitHub API blocked in this environment",
+  "files": [
+    {
+      "path": "Photoswitches SI/fulldata.lambda_train.xlsx",
+      "source_url": "https://raw.githubusercontent.com/icredd-cheminfo/Photoswitches/0b0f7ec474e87b0d027750bb74cb0aa101b9df29/Photoswitches%20SI/fulldata.lambda_train.xlsx",
+      "bytes": 63430,
+      "sha256": "d4892fcd5b06f592e11326991b185ff8742af54f808a54cece152442ea2600b7",
+      "note": "HEAD train/test split copies, used only for consistency checks"
+    },
+    {
+      "path": "Photoswitches SI/fulldata.lambda_test.xlsx",
+      "source_url": "https://raw.githubusercontent.com/icredd-cheminfo/Photoswitches/0b0f7ec474e87b0d027750bb74cb0aa101b9df29/Photoswitches%20SI/fulldata.lambda_test.xlsx",
+      "bytes": 11795,
+      "sha256": "ed43e715b74c1f6d374aed25328c7e129562d4792b053c4a74fe87c3ceb8daa8",
+      "note": "HEAD train/test split copies, used only for consistency checks"
+    },
+    {
+      "path": "Photoswitches SI/fulldata.logt12_train.xlsx",
+      "source_url": "https://raw.githubusercontent.com/icredd-cheminfo/Photoswitches/0b0f7ec474e87b0d027750bb74cb0aa101b9df29/Photoswitches%20SI/fulldata.logt12_train.xlsx",
+      "bytes": 15864,
+      "sha256": "5cd8842ba16120ddc15853ab354ce74a26c5f532ff146af45134a4b4ced74bfd",
+      "note": "HEAD train/test split copies, used only for consistency checks"
+    },
+    {
+      "path": "Photoswitches SI/fulldata.logt12_test.xlsx",
+      "source_url": "https://raw.githubusercontent.com/icredd-cheminfo/Photoswitches/0b0f7ec474e87b0d027750bb74cb0aa101b9df29/Photoswitches%20SI/fulldata.logt12_test.xlsx",
+      "bytes": 6493,
+      "sha256": "c7fd77f81a09b716a05692f5949a43467fcc5292b3f1c2dd4b827b1e2d428a9f",
+      "note": "HEAD train/test split copies, used only for consistency checks"
+    },
+    {
+      "path": "Photoswitches SI/fulldata.lambda_solvent_train.xlsx",
+      "source_url": "https://raw.githubusercontent.com/icredd-cheminfo/Photoswitches/0b0f7ec474e87b0d027750bb74cb0aa101b9df29/Photoswitches%20SI/fulldata.lambda_solvent_train.xlsx",
+      "bytes": 226971,
+      "sha256": "53e42e5cc8bd2f4d27d4ae5c783a9cf8d12d8dbc79708a54830f9daae814cd30",
+      "note": "HEAD train/test split copies, used only for consistency checks"
+    },
+    {
+      "path": "Photoswitches SI/fulldata.lambda_solvent_test.xlsx",
+      "source_url": "https://raw.githubusercontent.com/icredd-cheminfo/Photoswitches/0b0f7ec474e87b0d027750bb74cb0aa101b9df29/Photoswitches%20SI/fulldata.lambda_solvent_test.xlsx",
+      "bytes": 189395,
+      "sha256": "5deca447d9856f3b740689dcef2a1dd5a37df19231f5b32e02003b8084287532",
+      "note": "HEAD train/test split copies, used only for consistency checks"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+# raw tables stay local (re-create with fetch_sources.py); provenance records are tracked
+data/raw/**
+!data/raw/**/
+!data/raw/**/source.json
+# deliverables of this study (the parent repo ignores results/)
+!results/

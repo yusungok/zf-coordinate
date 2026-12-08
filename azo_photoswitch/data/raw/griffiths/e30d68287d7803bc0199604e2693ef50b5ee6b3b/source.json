@@ -1,0 +1,15 @@
+{
+  "repo": "Ryan-Rhys/The-Photoswitch-Dataset",
+  "commit": "e30d68287d7803bc0199604e2693ef50b5ee6b3b",
+  "commit_date": "2023-03-11T20:32:50-08:00",
+  "method": "git clone (anonymous) + git show; GitHub API blocked in this environment",
+  "files": [
+    {
+      "path": "dataset/photoswitches.csv",
+      "source_url": "https://raw.githubusercontent.com/Ryan-Rhys/The-Photoswitch-Dataset/e30d68287d7803bc0199604e2693ef50b5ee6b3b/dataset/photoswitches.csv",
+      "bytes": 44051,
+      "sha256": "4d18321fea3618acd4d7910f5e2a6e4da20640dfcfc43e939e60a96baf78ed09",
+      "note": "2022 dataset, 405 rows expected"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+case,naive_I_lnk,assumption,temperature_term,I_lnk_at_20C,implied_t_half_4n_20C_h
+"symmetric_2_6_Me (4a,4b,4b,4n)",-1.3109,Ea(4n)=80 kJ/mol,2.096,-3.407,5878.0
+"symmetric_2_6_Me (4a,4b,4b,4n)",-1.3109,Ea(4n)=90 kJ/mol,2.358,-3.669,7639.0
+"symmetric_2_6_Me (4a,4b,4b,4n)",-1.3109,Ea(4n)=100 kJ/mol,2.62,-3.931,9927.0
+"para_Me_x_ortho_pair (4a,4j,4n,4o)",-0.8875,Ea(4o)-Ea(4n)=-10 kJ/mol,-0.262,-0.625,
+"para_Me_x_ortho_pair (4a,4j,4n,4o)",-0.8875,Ea(4o)-Ea(4n)=-5 kJ/mol,-0.131,-0.757,
+"para_Me_x_ortho_pair (4a,4j,4n,4o)",-0.8875,Ea(4o)-Ea(4n)=+0 kJ/mol,0.0,-0.888,
+"para_Me_x_ortho_pair (4a,4j,4n,4o)",-0.8875,Ea(4o)-Ea(4n)=+5 kJ/mol,0.131,-1.019,
+"para_Me_x_ortho_pair (4a,4j,4n,4o)",-0.8875,Ea(4o)-Ea(4n)=+10 kJ/mol,0.262,-1.15,
