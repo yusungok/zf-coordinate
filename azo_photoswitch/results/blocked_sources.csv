@@ -1,0 +1,6 @@
+doi,item,blocks,hosts_tried
+10.1186/s13321-025-00993-7,"Byadi et al. 2025: 'Data collection and curation' + reference list entries 5, 22, 23","C02, C03, C04, C07 primary identification","doi.org, link.springer.com, jcheminf.biomedcentral.com, pmc (PMC11963326), europepmc, chemrxiv (2024-4csd3), api.semanticscholar.org"
+10.1007/s43630-021-00145-4,"Kuntze et al. 2022 PPS 21:159: half-life/absorption table, experimental temperature statement, SI",C02-C04 T1 (if confirmed as Ref 5/22/23),"link.springer.com, jyx.jyu.fi, researchportal.tuni.fi"
+10.1021/acs.joc.2c00088,"J. Org. Chem. 2022 azoheteroarene (ortho cyclic amine) table, DMSO t1/2 and temperature",C07 T1 (candidate source only),pubs.acs.org
+10.1021/ja310323y,"Bleger et al. 2012 JACS 134:20597, SI kinetics table (60 °C MeCN rates?) and lambda bands","C05, C06 T1 (candidate source only)","pubs.acs.org, dare.uva.nl"
+10.1002/anie.8543657,"Averdunk & Wegner 2026 Angew. Chem. Table 1 + footnotes (definition of ±, n replicates, 20 °C vs RT), SI kinetics",C01 independent value check and ± definition,"onlinelibrary.wiley.com, pmc (PMC13749359), pubmed"

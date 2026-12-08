@@ -35,7 +35,7 @@ def main():
         if r.dataset == "averdunk2026":
             u = U[U.design == "symmetric_3_5_Me"].iloc[0]
             rec.update(status="observed (T1)", sd_I_abs_eV_at_1nm=u["sd_I_abs_eV@1.0nm"], sd_I_ln_k=u["sd_I_lnk(±=1sd)"],
-                       caveat="± treated as 1 sd; optical sd assumes 1 nm; DOI 미확인 (values from kit)")
+                       caveat="± treated as 1 sd; optical sd assumes 1 nm; DOI 10.1002/anie.8543657 exists (Wiley, PMC13749359) but Table 1 not read here (values from kit); see results/averdunk_crosscheck.csv")
         else:
             rec.update(status="candidate (T2)", sd_I_abs_eV_at_1nm="", sd_I_ln_k="미기재",
                        caveat="temperature 미상; primary DOI 미확인; lambda band unassigned in 2025 table; "

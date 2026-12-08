@@ -40,3 +40,7 @@ BACKGROUND_KO.md에 6강, 실제 계산 문제, 해설, 최근 논문 읽는 순
     python3 optical_residual_model.py # 광학 잔차 ridge, 출처 단위 교차검증
 
 `azo_map.py`는 RDKit azo 매핑(azo 결합, 양쪽 고리계, 자리 라벨, 구조 플래그, 대칭 흡수 문맥)을 담당한다. 분자 ID는 azo E/Z 표기를 제거한 InChIKey다.
+
+## 세션 2 (primary-source audit)
+
+`python source_audit.py`는 C02~C07과 Averdunk C01을 원 저장값(`value_orig`, `unit_orig`)에서 다시 계산하고 `results/c04_corner_audit.csv`, `source_audit_session2.csv`, `averdunk_crosscheck.csv`, `blocked_sources.csv`를 쓴다. 해석과 판정은 `results/session2_audit_ko.md`에 있다. 이 환경에서는 원문 접근이 막혀 여섯 후보 모두 T2 unresolved로 남았다.

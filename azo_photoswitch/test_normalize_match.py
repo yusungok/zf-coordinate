@@ -93,10 +93,6 @@ class PilotStats(unittest.TestCase):
         self.assertEqual(square_dependence(index, analyze(index))["rank"], 6)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class OpticalModel(unittest.TestCase):
     def test_substituent_classes_and_site_relation(self):
         from optical_residual_model import site_relation, sub_class
@@ -111,3 +107,43 @@ class OpticalModel(unittest.TestCase):
         X = np.zeros((5, 2))
         y = np.arange(5.0)
         self.assertTrue(np.allclose(ridge_fit_predict(X, y, np.zeros((2, 2)), 1.0), 2.0))
+
+
+class SourceAudit(unittest.TestCase):
+    """Session 2 audit: recomputed from value_orig/unit_orig, must agree with the session 1 cycle table."""
+
+    @classmethod
+    def setUpClass(cls):
+        from source_audit import corner_audit, cycle_audit, load_rows
+        cls.rows = load_rows()
+        cls.corners, cls.c04 = corner_audit(cls.rows)
+        cls.cycles = {r["cycle_id"]: r for r in cycle_audit(cls.rows)}
+
+    def test_c04_matches_closed_form(self):
+        self.assertAlmostEqual(self.c04["I_ln_k"], log(259200 * 150480 / (15.192 * 1548000)), places=9)
+        self.assertAlmostEqual(self.c04["I_abs_eV"], 1239.841984 * (1 / 340 - 1 / 335 - 1 / 357 + 1 / 350), places=9)
+        self.assertFalse(any(c["in_unit_conflict_7"] for c in self.corners))
+
+    def test_agrees_with_session1_table(self):
+        import pandas as pd
+        from match_cycles import RESULTS
+        D = pd.read_csv(RESULTS / "distinct_cycles.csv", keep_default_na=False).set_index("cycle_id")
+        for cid, r in self.cycles.items():
+            self.assertAlmostEqual(r["I_ln_k"], float(D.loc[cid, "I_ln_k"]), places=4)
+            self.assertAlmostEqual(r["I_abs_eV"], float(D.loc[cid, "I_abs_eV"]), places=4)
+
+    def test_rounding_floor_and_hour_grid(self):
+        from source_audit import is_hour_grid
+        self.assertAlmostEqual(self.c04["sd_I_abs_rounding_floor"] * 12 ** 0.5, self.c04["sd_I_abs_per_nm"], places=12)
+        self.assertTrue(is_hour_grid(15.192) and is_hour_grid(150480.0))
+        self.assertFalse(is_hour_grid(log(2) / 7.70164e-06))
+
+    def test_averdunk_symmetric_cycle(self):
+        from source_audit import averdunk_crosscheck
+        av = {r["quantity"]: r["value"] for r in averdunk_crosscheck()}
+        self.assertAlmostEqual(av["I_ln_k (3,5-diMe, base 4a, A 4f x2, AB 4p)"], 0.577061, places=5)
+        self.assertAlmostEqual(av["sd if ± = 1 sd of t1/2"], 0.08382, places=5)
+
+
+if __name__ == "__main__":
+    unittest.main()

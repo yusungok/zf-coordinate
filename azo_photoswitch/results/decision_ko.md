@@ -16,7 +16,7 @@
 
 `fetch_sources.py all`은 이 환경에서 api.github.com이 프록시 정책(403)으로 막혀 실패했다. 공개 저장소를 익명 git으로 clone한 뒤 정확한 commit에서 `git show`로 표를 추출하는 경로(`--clone`)를 추가했다. raw.githubusercontent.com에서 받은 바이트와 SHA-256이 일치하는 것도 확인했다. Byadi 저장소의 README가 말하는 전체 표 `Photoswitch data.xls`는 최종 commit 0b0f7ec("Revisions 03-25")에서 **삭제**되어 HEAD에는 train/test 분할본만 남아 있다. 그래서 삭제 직전 commit 44c0d59의 전체 표를 1차 자료로 썼고, HEAD 분할본은 대조용으로만 보관했다. 시트 5개(Full set 811행, λ 718+80, log t½ 120+14) 중 Full set만 사용해 분할본과의 중복을 피했다. 798개(λ)와 134개(t½)는 README와 일치한다. 원래 키트 스크립트의 파일명 규칙("photoswitch"와 "data"를 모두 포함하는 .xls)은 어느 commit에서도 단일 파일을 찾지 못한다.
 
-**미확인**: (1) Averdunk 2026 원문. DOI `10.1002/anie.8543657`은 Angewandte의 통상 형식과 다르고 웹 검색으로 찾지 못했다. Table 1 수치는 키트 사본에만 근거한다. 키트 README는 반감기가 ACN 측정이라고만 쓰고 흡수 측정 용매는 쓰지 않는다. (2) Byadi subset 1~5의 원 문헌. 논문 본문에만 있고 doi.org, BMC, Springer 모두 이 환경에서 접근이 막혔다. (3) 행별 원 DOI. Griffiths CSV에는 참고문헌 열이 없다. 그래서 "독립 DOI 수"는 Averdunk 1(DOI 미확인)을 빼고 모두 미확인이며, 아래 표는 출처 라벨(데이터셋+subset)을 대리 지표로 쓴다.
+**미확인**: (1) Averdunk 2026 원문. [세션 2 정정] DOI `10.1002/anie.8543657`은 실재한다(Wiley 논문 페이지, PMC13749359, PubMed 42779356 확인). 세션 1의 "통상 형식과 다르고 찾지 못했다"는 서술은 틀렸다. 다만 이 환경에서 원문 본문은 열리지 않아 Table 1 수치는 여전히 키트 사본에만 근거한다(`results/session2_audit_ko.md` §3). 키트 README는 반감기가 ACN 측정이라고만 쓰고 흡수 측정 용매는 쓰지 않는다. (2) Byadi subset 1~5의 원 문헌. 논문 본문에만 있고 doi.org, BMC, Springer 모두 이 환경에서 접근이 막혔다. (3) 행별 원 DOI. Griffiths CSV에는 참고문헌 열이 없다. 그래서 "독립 DOI 수"는 Averdunk 1(DOI 미확인)을 빼고 모두 미확인이며, 아래 표는 출처 라벨(데이터셋+subset)을 대리 지표로 쓴다.
 
 `t12` 단위는 표에 적혀 있지 않다. log t12 = log10(t12)이고 Griffiths k와 겹치는 8개 화합물에서 t12·k/ln2의 중앙값이 1.000이므로 초로 판정했다(추론).
 
