@@ -138,6 +138,17 @@ class SourceAudit(unittest.TestCase):
         self.assertTrue(is_hour_grid(15.192) and is_hour_grid(150480.0))
         self.assertFalse(is_hour_grid(log(2) / 7.70164e-06))
 
+    def test_c04_corners_invisible_to_conflict_screen(self):
+        from source_audit import unit_detectability
+        u = unit_detectability(self.rows)
+        cov = [r for r in u if r["check"] == "cross_dataset_coverage"]
+        self.assertEqual(len(cov), 4)
+        self.assertFalse(any(r["conflict_screen_possible"] for r in cov))
+        ab = next(r for r in cov if r["corner"] == "AB")
+        self.assertAlmostEqual(ab["I_ln_k_if_this_corner_x3600"], self.c04["I_ln_k"] - log(3600), places=9)
+        a = next(r for r in cov if r["corner"] == "A")
+        self.assertAlmostEqual(a["I_ln_k_if_this_corner_x60"], self.c04["I_ln_k"] + log(60), places=9)
+
     def test_averdunk_symmetric_cycle(self):
         from source_audit import averdunk_crosscheck
         av = {r["quantity"]: r["value"] for r in averdunk_crosscheck()}

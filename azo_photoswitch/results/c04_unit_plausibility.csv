@@ -1,0 +1,11 @@
+check,corner,row,mol_id,datasets_with_t12,conflict_screen_possible,I_ln_k_if_this_corner_x60,I_ln_k_if_this_corner_x3600,t12_pip_over_pyr,log10_ratio
+cross_dataset_coverage,base,B250,M0139,byadi2025,False,3.319352838571274,-0.7749917236508264,,
+cross_dataset_coverage,A,B046,M0697,byadi2025,False,11.508041963015476,15.602386525237575,,
+cross_dataset_coverage,B,B539,M0268,byadi2025,False,11.508041963015476,15.602386525237575,,
+cross_dataset_coverage,AB,B532,M0291,byadi2025,False,3.319352838571274,-0.7749917236508264,,
+pyrrolidinyl_vs_piperidinyl,"N-Me arylazopyrrole, DMSO",B054/B064,,,,,,32.28915662650602,1.5090567016527145
+pyrrolidinyl_vs_piperidinyl,"6-F N-Me arylazopyrrole, DMSO",B044/B061,,,,,,15.698924731182796,1.195869907230502
+pyrrolidinyl_vs_piperidinyl,"dimethylisoxazole, DMSO",B053/B060,,,,,,2.3333333333333335,0.3679767852945944
+pyrrolidinyl_vs_piperidinyl,"trimethylpyrazole, DMSO",B051/B062,,,,,,14.457831325301205,1.160103153671551
+pyrrolidinyl_vs_piperidinyl,"bis-amide, water (amine changed on both rings)",B045/B063,,,,,,8.736842105263158,0.9413544870872259
+pyrrolidinyl_vs_piperidinyl,"4,4'-diOMe azobenzene, MeCN (B532 = AB of C02 and C04; B540 = AB of C03)",B532/B540,,,,,,2156.3981042654027,3.3337289413594196

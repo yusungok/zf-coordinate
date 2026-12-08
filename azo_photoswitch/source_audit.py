@@ -215,6 +215,39 @@ def write(path, rows):
         w.writerows(rows)
 
 
+# pyrrolidinyl / piperidinyl pairs that differ only in the ortho cyclic amine (same dataset, subset, solvent)
+PYRR_PIP_PAIRS = [("B054", "B064", "N-Me arylazopyrrole, DMSO"), ("B044", "B061", "6-F N-Me arylazopyrrole, DMSO"),
+                  ("B053", "B060", "dimethylisoxazole, DMSO"), ("B051", "B062", "trimethylpyrazole, DMSO"),
+                  ("B045", "B063", "bis-amide, water (amine changed on both rings)"), ("B532", "B540", "4,4'-diOMe azobenzene, MeCN (B532 = AB of C02 and C04; B540 = AB of C03)")]
+
+
+def unit_detectability(rows):
+    """Can the 7-conflict screen see a unit error at the C04 corners at all? A conflict is only detectable
+    when the same molecule is in both tables; list every dataset each corner molecule occurs in."""
+    M = pd.read_csv(OUT / "measurements.csv", keep_default_na=False)
+    ids, coeffs = CYCLES["C04"]
+    out = []
+    for name, rid, c in zip(CORNER_NAMES, ids, coeffs):
+        mol = rows[rid]["mol_id"]
+        ds = sorted(set(M[(M.mol_id == mol) & (M.property == "ln_k")].dataset))
+        out.append(dict(check="cross_dataset_coverage", corner=name, row=rid, mol_id=mol, datasets_with_t12=";".join(ds),
+                        conflict_screen_possible=len(ds) > 1,
+                        I_ln_k_if_this_corner_x60=self_shift(rows, c, log(60)),
+                        I_ln_k_if_this_corner_x3600=self_shift(rows, c, log(3600))))
+    for pyr, pip, label in PYRR_PIP_PAIRS:
+        ratio = rows[pip]["t12_s"] / rows[pyr]["t12_s"]
+        out.append(dict(check="pyrrolidinyl_vs_piperidinyl", row=f"{pyr}/{pip}", corner=label,
+                        t12_pip_over_pyr=ratio, log10_ratio=log(ratio, 10)))
+    return out
+
+
+def self_shift(rows, coeff, dlnt):
+    """I_ln k if this corner's stored t1/2 is too small by exp(dlnt) (true t larger): ln k drops by dlnt."""
+    ids, coeffs = CYCLES["C04"]
+    base = interaction([log(rows[i]["k_s"]) for i in ids], coeffs)
+    return base - coeff * dlnt
+
+
 def main():
     rows = load_rows()
     corners, c04 = corner_audit(rows)
@@ -226,6 +259,7 @@ def main():
     av = averdunk_crosscheck()
     write(RESULTS / "averdunk_crosscheck.csv", av)
     write(RESULTS / "blocked_sources.csv", BLOCKED)
+    write(RESULTS / "c04_unit_plausibility.csv", unit_detectability(rows))
     return corners, c04, cyc, av
 
 

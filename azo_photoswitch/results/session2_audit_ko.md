@@ -1,12 +1,12 @@
 # 세션 2: C02~C07 primary-source audit와 Averdunk 대조
 
-작성 2026-12-08. 입력은 세션 1과 같다(Griffiths e30d682, Byadi 44c0d59 "Full set", 키트 `averdunk_table1.csv`). 계산은 `source_audit.py`가 정규화 열이 아니라 `value_orig`/`unit_orig`에서 다시 한다. 산출물: `c04_corner_audit.csv`, `source_audit_session2.csv`, `averdunk_crosscheck.csv`, `blocked_sources.csv`. 테스트 22개 통과.
+작성 2026-12-08. 입력은 세션 1과 같다(Griffiths e30d682, Byadi 44c0d59 "Full set", 키트 `averdunk_table1.csv`). 계산은 `source_audit.py`가 정규화 열이 아니라 `value_orig`/`unit_orig`에서 다시 한다. 산출물: `c04_corner_audit.csv`, `source_audit_session2.csv`, `averdunk_crosscheck.csv`, `blocked_sources.csv`. 테스트 23개 통과.
 
 ## 0. 결론
 
 이 환경에서는 원문을 한 편도 읽지 못했다. doi.org, Wiley, Springer, ACS, PMC, Europe PMC, PubMed, JYX, chemrxiv, Semantic Scholar 모두 proxy 403 또는 DNS 실패였고 web search snippet만 사용할 수 있었다. 그래서 C02~C07 여섯 개는 모두 **T2 unresolved**이고 T1 confirmed와 excluded는 0개다. 독립 source·scaffold가 여전히 부족하므로 종료 기준에 따라 **Averdunk 단일 scaffold case study로 마무리**한다(§5). 세션 1의 optical residual model 음성 결과는 그대로 둔다.
 
-원문 없이도 확인한 것은 세 가지다. (1) C04 네 모서리는 7건의 unit conflict와 겹치지 않는다. 저장된 t½ 값은 모두 "시간 단위 3 significant figures × 3600"의 격자 위에 있어서 curator가 h 값을 s로 환산한 흔적과 맞는다. (2) C05와 C06은 Griffiths 표에 열적 조건이 "MeCN at 60C"로 명시되어 있다. Byadi subset 5의 해당 행은 같은 k를 다시 실은 것(|Δln k| ≤ 2.1×10⁻⁴)이라 독립 source가 아니다. (3) Averdunk DOI `10.1002/anie.8543657`은 실재한다. 세션 1 `decision_ko.md`의 "형식이 특이하고 찾지 못함" 서술은 틀렸고 정정했다.
+원문 없이도 확인한 것은 세 가지다. (1) C04 네 모서리는 7건의 unit conflict와 겹치지 않는다. 다만 네 분자 모두 Byadi에만 있어 이 screen이 원리적으로 볼 수 없는 행이다(§1 후속). 같은 source 안에서는 AB 모서리 B532가 pyrrolidinyl/piperidinyl 비 비교에서 이상치이다. 저장된 t½ 값은 모두 "시간 단위 3 significant figures × 3600"의 격자 위에 있어서 curator가 h 값을 s로 환산한 흔적과 맞는다. (2) C05와 C06은 Griffiths 표에 열적 조건이 "MeCN at 60C"로 명시되어 있다. Byadi subset 5의 해당 행은 같은 k를 다시 실은 것(|Δln k| ≤ 2.1×10⁻⁴)이라 독립 source가 아니다. (3) Averdunk DOI `10.1002/anie.8543657`은 실재한다. 세션 1 `decision_ko.md`의 "형식이 특이하고 찾지 못함" 서술은 틀렸고 정정했다.
 
 ## 1. C04
 
@@ -20,6 +20,26 @@
 | AB | B532 (534) / M0291 | 미확인 | 미확인 | λ 340 nm; t½ 15.192 s (= 0.00422 h) | 미기재 | acetonitrile | 4.563×10⁻² | 아님 |
 
 primary DOI 칸 설명. Byadi subset 4(79행, 모두 λ와 t½를 함께 가짐)는 논문이 "두 물성 동시 측정 80종, Refs. 5, 22, 23"이라고 한 집합과 크기가 맞는다. 그러나 reference list를 열지 못해 번호와 문헌을 대응시키지 못했다. 구조(ortho-F와 ortho-cyclic amine, 4,4′-diOMe, MeCN)와 abstract("lifetimes from milliseconds to months")로 보아 가장 유력한 후보는 Kuntze et al., *Photochem. Photobiol. Sci.* 2022, 21, 159–173, DOI 10.1007/s43630-021-00145-4이다. 다만 이는 **미검증 후보**이다. snippet에는 이 논문이 Eyring TST로 속도를 *계산*했다는 서술도 있어서, Byadi가 실험값을 옮겼는지 계산값을 옮겼는지도 원문으로 확인해야 한다. temperature는 Byadi 표에 온도 열이 없어 "미기재"이다. 원문의 room temperature와 명시적 25 °C를 구분할 근거가 없다.
+
+**단위 충돌 7건 대조의 한계 (세션 2 후속).** C04 네 모서리가 7건과 "겹치지 않는다"는 결과는 단위가 확인됐다는 뜻이 아니다. 7건은 같은 분자가 Griffiths와 Byadi 두 표에 모두 있을 때만 검출된다. 그런데 C04의 네 분자(M0139, M0697, M0268, M0291)는 t½가 Byadi에만 있다(`results/c04_unit_plausibility.csv`). 이 screen으로는 원리적으로 오류를 볼 수 없다. ortho-pyrrolidinyl·piperidinyl을 가진 열적 행 18개도 모두 Byadi subset 4에만 있다. 따라서 C02, C03, C04, C07 어느 것도 dataset 간 대조로 단위를 검증할 수 없다. Byadi의 세 버전(commit fafe284, 44c0d59 Full set, HEAD 0b0f7ec 분할본)은 네 값이 모두 같고 `logt12` = log10(`t12`)이다. 이는 같은 source 안의 일관성일 뿐 단위에 대한 독립 증거가 아니다.
+
+모서리별 단위 오류가 I_ln k에 주는 영향은 다음과 같다(이중차에서 공통 환산계수는 상쇄되고 단일 모서리 오류만 남는다).
+
+| 오류 위치 | 저장값이 실제보다 ×60 작음 | ×3600 작음 |
+|---|---|---|
+| base (B250) 또는 AB (B532), 계수 +1 | I_ln k = 3.32 | −0.77 |
+| A (B046) 또는 B (B539), 계수 −1 | 11.51 | 15.60 |
+
+부호가 뒤집히거나 0 근처로 가는 경우는 계수 +1 모서리(base, AB)의 ×3600 오류뿐이다.
+
+**같은 source 안의 정합성 신호 (증거 아님).** Byadi subset 4에는 ortho 고리 아민만 pyrrolidinyl ↔ piperidinyl로 다른 쌍이 6개 있다. piperidinyl/pyrrolidinyl t½ 비는 다섯 쌍에서 2.3~32이다(arylazopyrrole 32, 6-F arylazopyrrole 15.7, isoxazole 2.3, pyrazole 14.5, 양쪽 고리 bis-amide 8.7). 그런데 4,4′-diOMe MeCN 쌍(B532/B540)만 2,156으로 67~940배 크다. 가능한 설명은 다음과 같다.
+
+- B532(15.192 s)가 ×60 작게 저장됐다면 비는 36이 되어 다른 쌍의 범위 근처로 온다. 이때 C04 I_ln k = 3.32, C02 = −1.63이다.
+- ×3600이라면 비는 0.6이 되어 다른 다섯 쌍과 방향이 반대가 된다.
+- B540(C03의 AB)이 반대로 틀렸을 수도 있다.
+- 4,4′-diOMe benzene 계에서 pyrrolidinyl의 공액(push-pull)이 실제로 더 강하게 작용했을 수도 있다.
+
+scaffold와 용매가 다르므로 이 비교는 B532와 B540을 원문 대조의 **최우선 행**으로 지정하는 근거이지, 오류의 증거는 아니다.
 
 **재계산** (원 저장값 기준, 세션 1 값과 소수 4자리까지 일치).
 
@@ -106,5 +126,5 @@ primary DOI 칸 설명. Byadi subset 4(79행, 모두 λ와 t½를 함께 가짐)
 
 ```
 python source_audit.py        # 4개 CSV 작성, 콘솔에 C04 표와 판정 출력
-python -m pytest -q           # 22 passed
+python -m pytest -q           # 23 passed
 ```
