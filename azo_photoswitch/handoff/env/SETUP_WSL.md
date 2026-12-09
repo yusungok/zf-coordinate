@@ -1,4 +1,9 @@
-# 사무실 PC 환경 (Windows + WSL2, 12 core)
+# 사무실 PC 환경 참고안 (Windows + WSL2, 12 core)
+
+사용자 결정 (2026-12-09): 환경 구성은 사무실 Claude Code가 하드웨어를 확인하고 직접 계획한다. 이 문서는 클라우드 세션이 정리한 참고안과 주의점일 뿐이며, 그대로 따를 의무는 없다. 다만 다음은 고정이다.
+- 라벨 레벨 L_SF는 Axelrod 호환이다.
+- 주 계산은 WSL의 ORCA + MLIP다.
+- 큰 파일은 커밋하지 않는다.
 
 원칙: 주 계산은 WSL2 Linux에서 ORCA, xTB/CREST, MLIP로 통일한다. Windows의 Gaussian 16은 교차 확인용으로만 쓴다 (Linux용 Gaussian은 라이선스가 별도라 WSL에서 쓰지 않는다).
 

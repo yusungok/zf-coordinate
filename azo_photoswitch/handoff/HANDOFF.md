@@ -5,9 +5,9 @@
 ## 0. 읽는 순서
 
 1. 이 파일
-2. PLAN_ko.md: 질문, 사전 등록 가설과 gate, 단계. 아직 초안이며 8절의 결정이 남아 있다.
+2. PLAN_ko.md: 질문, 사전 등록 가설과 gate, 단계. 초안 v0.2이며 8절에 남은 결정(분자 목록, 판정 기준)이 있다.
 3. refs/axelrod2023_SI_notes.md: 방법론의 근거.
-4. env/SETUP_WSL.md: 환경 구성과 smoke test.
+4. env/SETUP_WSL.md: 환경 구성 참고안과 smoke test. 실제 구성은 직접 계획한다.
 5. ../results/case_study_ko.md, ../results/session2b_primary_ko.md: 실험 데이터 감사 결과.
 6. ../CLAUDE.md: 저장소 규칙. 재현 코드와 정규화 표를 바꾸면 테스트를 같이 바꾼다. 합성 예시는 테스트에만 쓴다.
 
@@ -62,7 +62,8 @@
 | 2026-12 | 중심 질문 = pathway switch. C04 family부터 단계 확장 | 사용자 동의 |
 | 2026-12 | I를 실험값으로 직접 ML 학습하지 않음. DFT 라벨 geometry(경로 스냅샷)로 MLIP를 학습하는 방향 | cycle 약 10개로는 interaction 항을 학습할 수 없음 |
 | 2026-12-09 | 주 계산은 WSL2 Linux에서 ORCA + MLIP. Gaussian은 교차 확인용 | 사용자 제안. Linux Gaussian은 별도 라이선스 |
-| 2026-12-09 (제안) | 라벨 레벨 = SF-TDA BHHLYP-D3BJ/6-31G*, C-PCM MeCN (Axelrod 호환) | PLAN 6절. 사용자 확정 전 |
+| 2026-12-09 | 라벨 레벨 = SF-TDA BHHLYP-D3BJ/6-31G*, C-PCM MeCN (Axelrod 호환) | 사용자 확정. pretrained 모델 재사용, fine-tune |
+| 2026-12-09 | 환경 구성과 Stage 일정은 사무실 Claude Code가 직접 계획 | 사용자. env/SETUP_WSL.md는 참고안 |
 
 ## 4. 하지 말 것
 
@@ -75,12 +76,13 @@
 
 ## 5. 첫 세션 할 일
 
-1. env/SETUP_WSL.md대로 환경을 만들고 테스트를 통과시킨다: `python -m pytest -q handoff/test_handoff.py test_normalize_match.py`.
-2. 자원을 보고한다: core, RAM, GPU, ORCA 버전, OpenMPI 버전.
-3. Smoke test S1-S7을 azobenzene으로 돌리고, 템플릿과 정규식을 실제 출력에 맞춘다. 실제 출력 조각으로 테스트를 추가한다.
-4. 2-pyr1의 SF-TDA EnGrad 1회 시간을 잰다. Stage 1과 Stage 2의 예상 소요를 표로 보고한다.
-5. G0: azobenzene gas phase SF-TDA rotation profile의 ΔE†와 ΔE_X를 Table S3(32.6, 28.9 kcal/mol)과 비교한다.
-6. 사용자에게 PLAN 8절의 결정 항목을 묻는다. 확정 전에는 Stage 2 production을 시작하지 않는다. Stage 1(zero-shot)은 비용이 작으므로 사용자가 허락하면 먼저 돌려도 된다.
+1. 하드웨어를 확인한다: core, RAM, GPU와 WSL에서의 GPU 사용 가능 여부, 디스크 여유.
+2. 환경 계획을 세워 사용자에게 보고한다. 내용은 ORCA/OpenMPI 버전, conda env 구성, azo_barriers를 GPU로 돌릴지 CPU로 돌릴지, 메모리와 병렬 설정이다. env/SETUP_WSL.md는 참고안이다. 사용자는 환경과 일정의 계획을 이 세션에 맡겼다. 다만 무엇을 설치할지는 실행 전에 보고한다.
+3. 환경을 만들고 테스트를 통과시킨다: `python -m pytest -q handoff/test_handoff.py test_normalize_match.py`.
+4. Smoke test S1-S7을 azobenzene으로 돌리고, 템플릿과 정규식을 실제 출력에 맞춘다. 실제 출력 조각으로 테스트를 추가한다.
+5. 2-pyr1의 SF-TDA EnGrad 1회 시간을 잰다. Stage 1과 Stage 2의 일정을 직접 계획해 표로 보고한다.
+6. G0: azobenzene gas phase SF-TDA rotation profile의 ΔE†와 ΔE_X를 Table S3(32.6, 28.9 kcal/mol)과 비교한다.
+7. 사용자에게 PLAN 8절의 남은 결정 항목(분자 목록, 판정 기준)을 묻는다. 확정 전에는 Stage 2 production을 시작하지 않는다. Stage 1(zero-shot)은 비용이 작으므로 사용자가 허락하면 먼저 돌려도 된다.
 
 ## 6. 패키지 구성
 

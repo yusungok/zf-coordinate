@@ -1,6 +1,9 @@
-# 연구 계획 (초안 v0.1, 2026-12-09)
+# 연구 계획 (초안 v0.2, 2026-12-09)
 
-상태: 중심 질문과 "C04 family부터 단계 확장"은 사용자가 동의함. 계산 레벨, 판정 기준, 분자 목록은 이 문서의 제안이며 사용자 확정 전이다 (8절). 확정되면 버전을 올리고 날짜를 적는다.
+상태:
+- 사용자 동의: 중심 질문, "C04 family부터 단계 확장".
+- 사용자 확정 (2026-12-09): 라벨 레벨 L_SF는 Axelrod 호환으로 한다. 환경 구성과 Stage 일정은 사무실 Claude Code가 하드웨어를 확인한 뒤 직접 계획한다.
+- 미확정: 파일럿 분자 목록, 판정 기준 (8절). 확정되면 버전을 올리고 날짜를 적는다.
 
 ## 1. 질문
 
@@ -151,7 +154,7 @@ g. channels.csv와 rotation.csv를 채워 analyze.py로 G1-G3를 판정한다.
 
 | 이름 | 레벨 | 용도 |
 |---|---|---|
-| L_SF | UKS BHANDHLYP D3BJ 6-31G* CPCM(Acetonitrile), SF-TDA, triplet reference | 모든 채널의 에너지, MLIP 라벨 (Axelrod 호환) |
+| L_SF | UKS BHANDHLYP D3BJ 6-31G* CPCM(Acetonitrile), SF-TDA, triplet reference | 모든 채널의 에너지, MLIP 라벨 (Axelrod 호환, 2026-12-09 확정) |
 | L_GS | B3LYP D3BJ def2-SVP CPCM(Acetonitrile) | 최소점 opt/freq, BS-UKS scan, inversion TS, thermal 항 |
 | L_SP | B3LYP D3BJ def2-TZVP CPCM(Acetonitrile) | closed-shell 점 교차 확인 (선택) |
 
@@ -168,8 +171,13 @@ L_SF와 L_GS를 섞는 것은 geometry와 thermal 항까지만 허용한다. 채
 
 ## 8. 사용자 결정이 필요한 항목
 
+남은 항목:
+
 1. 파일럿 분자 8개 (+ azobenzene, 4,4′-dimethoxyazobenzene benchmark)를 확정할지.
-2. L_SF를 Axelrod 호환 레벨로 둘지. 권장은 호환이다. 이유는 pretrained 모델 재사용과 fine-tune 때문이다. 대안은 더 최신 functional인데, 그러면 라벨 호환을 잃는다.
-3. 사무실 PC의 GPU 유무와 RAM. Stage 1과 4의 일정이 이것에 달려 있다.
-4. 4절 임계값과 gate를 이대로 사전 등록할지.
-5. Gaussian 16(Windows)을 교차 확인용으로만 둘지. 권장은 그렇게 두는 것이다. 주 계산은 WSL의 ORCA + MLIP로 통일한다.
+2. 4절 임계값과 gate를 이대로 사전 등록할지.
+
+결정됨 (2026-12-09):
+
+- L_SF는 Axelrod 호환 레벨(SF-TDA BHHLYP-D3BJ/6-31G*, C-PCM MeCN)로 한다. 이유는 pretrained 모델 재사용과 fine-tune이다. 레벨을 바꾸려면 사용자 승인이 필요하다.
+- 환경 구성(GPU/CPU 경로, 메모리, conda env, 병렬 설정)과 Stage별 일정은 사무실 Claude Code가 하드웨어를 확인하고 계획한다. 그 계획을 사용자에게 보고한 뒤 실행한다. env/SETUP_WSL.md는 참고안이다.
+- 주 계산은 WSL의 ORCA + MLIP로 한다. Gaussian 16(Windows)은 교차 확인용이다.
