@@ -217,6 +217,19 @@ class PrimaryAudit(unittest.TestCase):
         for c in knie:
             self.assertAlmostEqual(c["ratio_curated_over_primary"], 1.0, places=5)
 
+    def test_ahmed_esi_matches_table1(self):
+        from primary_audit import ahmed_esi_check
+        rows = ahmed_esi_check(self.A)
+        self.assertEqual(len(rows), 8)
+        for r in rows:
+            self.assertTrue(r["tau_within_last_digit"], r["kuntze_label"])
+            self.assertGreaterEqual(r["printed_pm_over_esi_pm"], 1.0)  # printed ± is the ESI ± rounded up
+        extrap = sorted(r["ahmed_compound"] for r in rows if r["method"].startswith("Arrhenius"))
+        self.assertEqual(extrap, ["1", "2", "3", "5", "9"])
+        # compound 5 (1-pip) is extrapolated although Table 1 prints no footnote a
+        five = next(r for r in rows if r["ahmed_compound"] == "5")
+        self.assertFalse(five["table1_footnote_a"])
+
     def test_averdunk_sigma_is_population_sd(self):
         for r in self.reps:
             self.assertAlmostEqual(r["sd_ddof0"], r["sigma_printed"], delta=0.011)

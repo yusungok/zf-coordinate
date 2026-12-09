@@ -1,0 +1,9 @@
+kuntze_label,ahmed_compound,method,temperatures_C,printed,esi_tau_s,esi_pm_s,tau_within_last_digit,printed_pm_over_esi_pm,table1_footnote_a,pm_definition,note
+1-F,1,Arrhenius extrapolation,50;60;70,41.8 ± 1.3 h,150550.19999999998,4500.72,True,1.0398336266197408,True,(max-min)/2 of tau from the Arrhenius error limits,
+3-F,2,Arrhenius extrapolation,50;60;70,60.2 ± 0.5 h,216803.88,1784.88,True,1.008471157724889,True,(max-min)/2 of tau from the Arrhenius error limits,
+2-F,3,Arrhenius extrapolation,60;65;70,430 ± 150 h,1550713.68,513912.60000000003,True,1.050762328069014,True,(max-min)/2 of tau from the Arrhenius error limits,"temperatures read from the 1/T positions in Fig. S26 (2.914, 2.958, 3.003 x 1e-3 K-1); ESI text says 50/60/70 °C"
+1-pyr,4,direct 25 °C,25,15.2 ± 0.1 s,15.234000000000002,0.09179999999999999,True,1.0893246187363836,False,standard error of a single exponential fit,fitted curve deviates visibly from the trace (adj. R2 0.983)
+1-pip,5,Arrhenius extrapolation,50;60;70,9.1 ± 0.3 h,32702.04,869.76,True,1.2417218543046358,False,(max-min)/2 of tau from the Arrhenius error limits,main Table 1 omits footnote a for this compound
+3-pyr1,6,direct 25 °C,25,258 ± 30 s,258.84659,24.71917,True,1.2136329820135547,False,standard error of a single exponential fit,"ESI: repetition after a few months gave notably shorter lifetimes (same batch, humidity suspected)"
+3-pyr2,7,direct 25 °C,25,1.21 ± 0.01 s,1.2126,0.006927900000000001,True,1.4434388487131742,False,standard error of a single exponential fit,"ESI: repetition after a few months gave notably shorter lifetimes (same batch, humidity suspected)"
+2-pyr1,9,Arrhenius extrapolation,50;60;70,72 ± 8 h,259366.68000000002,26872.56,True,1.0717252096562442,True,(max-min)/2 of tau from the Arrhenius error limits,

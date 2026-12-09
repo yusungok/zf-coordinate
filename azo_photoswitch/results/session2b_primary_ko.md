@@ -1,6 +1,6 @@
 # 세션 2b/2c: 원문 대조 결과 (C01~C07)
 
-작성 2026-12-09. 입력은 사용자가 제공한 PDF이다: Byadi 2025, Kuntze 2022 본문과 ESM, Averdunk 2026 본문과 SI, Bléger 2012 본문과 SI, Gaur 2022 본문과 SI, 그리고 2c에서 추가된 **Ahmed 2017**(Chem. Commun. 53, 12520, 본문만), **Knie 2014**(Chem. Eur. J. 20, 16492, 본문만), Griffiths 2022 본문과 SI. 원문 값은 `data/primary/*.csv`에 표·쪽 번호와 함께 전사했다(PDF는 커밋하지 않음). 계산은 `primary_audit.py`, 테스트 29개 통과. 세션 2의 `session2_audit_ko.md`는 원문 없이 한 판정이며, 아래 내용이 이를 대체한다.
+작성 2026-12-09. 입력은 사용자가 제공한 PDF이다: Byadi 2025, Kuntze 2022 본문과 ESM, Averdunk 2026 본문과 SI, Bléger 2012 본문과 SI, Gaur 2022 본문과 SI, 그리고 2c에서 추가된 **Ahmed 2017**(Chem. Commun. 53, 12520, 본문과 ESI), **Knie 2014**(Chem. Eur. J. 20, 16492, 본문만), Griffiths 2022 본문과 SI. 원문 값은 `data/primary/*.csv`에 표·쪽 번호와 함께 전사했다(PDF는 커밋하지 않음). 계산은 `primary_audit.py`, 테스트 33개 통과. 세션 2의 `session2_audit_ko.md`는 원문 없이 한 판정이며, 아래 내용이 이를 대체한다.
 
 > **2c 정정.** 2b판은 Kuntze 2022 Table 2를 기준으로 삼아 "큐레이션(Byadi) 표가 2-F와 3-F의 τ를 뒤바꿨다"고 썼다. 원 출처인 Ahmed 2017 Table 1을 보니 **반대이다. Byadi 값이 원문과 같고, Kuntze Table 2가 두 행의 PSS·τ 열을 뒤바꿔 실었다.** 이에 따라 C04의 원문 기준 I_ln k는 +9.40이 아니라 **+7.41**이고, C02는 T1으로 올라간다(§1, §2).
 
@@ -52,13 +52,13 @@
 
 - τ는 "cis lifetime"이고 Kuntze 각주 c가 "inverse of the rate constant"로 정의한다. 큐레이션 `t12` 열은 이 τ를 반감기로 표기했다. 사이클 안에서 ln 2는 상쇄된다.
 - **I_ln k = ln(τ_A·τ_B / (τ_AB·τ_base)) = ln(72 h · 41.8 h / (15.2 s · 430 h)) = +7.41.** 큐레이션 값(+7.41)과 같다.
-- 원문 ±의 정의는 본문에 없다(ESI 미제공). ±를 1 sd로 읽고 선형 전파하면 **sd = 0.37**이다. 이 중 0.35가 base 하나(430 ± 150 h, 35%)에서 온다. 각주 b는 "slight solvent evaporation … increased the error margin"이다. base를 ±1 범위(280~580 h)에서 움직이면 I = 7.11~7.84이다.
+- ±의 정의는 ESI §7에 있다. 외삽 화합물(1, 2, 3, 5, 9)은 "Arrhenius 오차 한계로 얻은 τ의 (최댓값 − 최솟값)/2"이고, 신뢰 수준은 적혀 있지 않다. 25 °C 직접 측정 화합물(4, 6, 7)은 지수 fit 한 번의 standard error이다. 반복 측정은 없고, 인쇄된 ±는 ESI 값을 모두 올림한 것이다(`results/ahmed_esi_check.csv`). 인쇄된 ±를 1 sd로 읽고 선형 전파하면 **sd = 0.37**(ESI 값으로는 0.35)이고, 대부분이 base 하나(430.75 ± 142.75 h)에서 온다. 각주 b는 "slight solvent evaporation … increased the error margin"이다. ESI Fig. S26에서 base의 Arrhenius 점은 1/T로 보아 70/65/60 °C에 있다. 본문의 50/60/70 °C와 다르며, 외삽 거리가 데이터 폭의 약 4배이다. base를 ±1 범위(280~580 h)에서 움직이면 I = 7.11~7.84이다.
 - **단위 오류 질문의 답.** AB는 원문에 15.2 ± 0.1 s(Kuntze ESM Table S6에서는 0.0042 h)이다. 60배나 3,600배 오류는 없다. AB에 ×3600이 들어갔다면 I는 +7.41이 아니라 −0.78이었을 것이다.
 - **I_abs (첫 band) = +0.0150 eV.** 원문 λ는 정수 nm이고 ±가 없다. 반올림 하한(모서리당 sd 0.29 nm)만 넣으면 90% upper bound가 0.0249 eV여서 0.02 eV 허용폭 안이라는 equivalence는 보일 수 없다. 측정 불확실성이 미기재이므로 그 이상은 판정하지 않는다. 가장 긴 파장 band로 바꾸면 값이 달라진다(불소체 2 band, 아민체 2~3 band라 band 대응은 원문만으로 확정되지 않음).
 
 **C02** (교차 고리; base 2,2′-diF): 2 (60.2 ± 0.5 h), 6 (258 ± 30 s), 1 (41.8 ± 1.3 h), 4 (15.2 ± 0.1 s).
 
-- **I_ln k = ln(258 s · 41.8 h / (15.2 s · 60.2 h)) = +2.47 ± 0.12**(± 1 sd 가정, 주로 6의 12%). 큐레이션 +2.46과 같다.
+- **I_ln k = ln(258 s · 41.8 h / (15.2 s · 60.2 h)) = +2.47 ± 0.12**(± 1 sd 가정, 주로 6의 12%. ESI 값으로는 0.10). 큐레이션 +2.46과 같다. 모서리 6(258.8 ± 24.7 s)은 25 °C 단일 측정의 fit SE이다. ESI는 몇 달 뒤 다시 쟀을 때 "notably shorter" 값을 얻었다고 쓰는데(습도 의심), 수치는 주지 않는다. τ_6이 짧을수록 I는 작아진다. 부호가 바뀌려면 τ_6이 22 s 아래로 내려가야 한다.
 - **I_abs = +0.023 eV** (359, 344, 357, 340 nm). 반올림 하한 90% upper bound 0.033 eV.
 - 2b판의 "원문 기준 +0.52, +0.184 eV"는 Kuntze의 잘못 실린 3-F 행에서 나온 값이므로 폐기한다.
 
@@ -142,7 +142,7 @@
 3. **Averdunk 4a, 4f, 4p를 측정 창 ≥ 3 t½로 다시 측정하거나, 완전 이완 스펙트럼으로 A∞를 고정해 다시 fit한다**(H2).
 4. 선택: 4a, 4b, 4j를 40 °C에서 측정해 2,6-pair 사이클 두 개를 온도 혼합 없이 닫는다. Knie 일곱 구조의 60 °C 반복 측정은 C05/C06에 ±를 붙이는 용도이며 우선순위는 낮다.
 
-문헌 쪽으로는 Ahmed 2017 ESI 하나가 남는다. ±의 정의와 1·2·3·9의 Arrhenius fit을 확인하는 용도이며 판정을 막지는 않는다.
+문헌 쪽으로 남은 항목은 없다. Ahmed 2017 ESI로 ±의 정의와 측정 경로를 확인했다. 화합물 5(1-pip)는 Table 1에 각주 a가 없지만 ESI에서는 50/60/70 °C 외삽이다. 따라서 Kuntze 계열 pip 사이클의 AB 모서리도 외삽값이다.
 
 ## 재현
 
@@ -150,5 +150,5 @@
 python primary_audit.py      # primary_corner_audit.csv, primary_cycles.csv, kuntze_vs_ahmed.csv,
                              # averdunk_replicates.csv, source_verdicts_session2b.csv
 python source_audit.py       # 세션 2 산출물과 blocked_sources.csv (접근 기록)
-python -m pytest -q          # 29 passed
+python -m pytest -q          # 33 passed
 ```

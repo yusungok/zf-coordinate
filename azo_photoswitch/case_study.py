@@ -3,7 +3,8 @@ Ahmed 2017 same-ring cycles (4,4'-dimethoxy azobenzene, MeCN, 25 °C).
 
 Every number comes from the transcribed primary tables in data/primary.
 Averdunk thermal uncertainty uses the three SI replicates (SE of the mean of ln t1/2, Welch df);
-Ahmed uncertainty uses the printed ± read as 1 sd (definition not given in the main text).
+Ahmed uncertainty uses the printed ± read as 1 sd. The ESI defines it as (max - min)/2 of the Arrhenius-extrapolated
+tau (compounds 1-3, 5, 9) or as the standard error of one exponential fit (4, 6, 7); neither is a replicate SD.
 Optical uncertainty is not reported in either source; only the integer-nm rounding floor is given.
 
 Output: results/case_study_cycles.csv
@@ -88,11 +89,12 @@ def ahmed_same_ring(K=None):
         rows.append(dict(case="Ahmed/Kuntze same-ring", design="two-site", cycle=cid or f"same-ring F->{x} x F->H",
                          members=";".join(mem), sources=";".join(K.loc[m, "tau_source"] for m in mem),
                          I_ln_k=c["I_ln_k"], sd_I_ln_k_printed_pm=c["sd_I_ln_k_reported_pm"],
-                         n_corners_with_pm=c["n_corners_with_pm"], I_ln_k_base_minus1pm=hi, I_ln_k_base_plus1pm=lo,
+                         sd_I_ln_k_esi_pm=c["sd_I_ln_k_esi_pm"], n_corners_with_pm=c["n_corners_with_pm"],
+                         n_corners_extrapolated_ahmed=c["n_corners_extrapolated_ahmed"], I_ln_k_base_minus1pm=hi, I_ln_k_base_plus1pm=lo,
                          amine_effect_ring_H=eff_H, amine_effect_ring_F=eff_F,
                          I_abs_eV=c["I_abs_eV"], sd_I_abs_rounding_floor=c["sd_I_abs_per_nm"] / sqrt(12),
                          upper90_I_abs_rounding=c["upper90_I_abs_at_rounding"],
-                         thermal_temperature_C="25 (base, A, B Arrhenius from 50-70 for Ahmed rows)"))
+                         thermal_temperature_C="25 (Ahmed 1, 5, 9 from 50/60/70 °C, Ahmed 3 from 60/65/70 °C)"))
     return rows
 
 

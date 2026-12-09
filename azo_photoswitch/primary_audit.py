@@ -1,7 +1,7 @@
 """Session 2b: recompute the candidate cycles from the primary tables the user supplied
 (data/primary/*.csv, transcribed from the articles) and compare them with the curated rows.
 
-Session 2c adds Ahmed et al. 2017 Table 1 (the original of the Kuntze footnote-f rows) and Knie et al. 2014
+Session 2c adds Ahmed et al. 2017 Table 1 (and, later, its ESI: ± definition and measurement route) (the original of the Kuntze footnote-f rows) and Knie et al. 2014
 Tables 1/4 (the original of the Griffiths 'MeCN at 60C' rows used by C05/C06).
 
 Outputs
@@ -78,6 +78,37 @@ def load_ahmed():
     return A.set_index("kuntze_label")
 
 
+def load_ahmed_esi():
+    """Ahmed 2017 ESI section 7 and Figs. S22-S35: unrounded tau, the ± definition and the measurement route.
+    Arrhenius compounds: ± = (max - min)/2 of the extrapolated tau over the Arrhenius error limits (confidence level
+    not stated; one fit per temperature, no replicates). Direct compounds: ± = standard error of one exponential fit."""
+    E = pd.read_csv(PRIMARY / "ahmed2017_esi.csv", keep_default_na=False, dtype={"ahmed_compound": str})
+    E["tau_esi_s"] = E.tau_esi_value * E.tau_esi_unit.map(SEC)
+    E["pm_esi_s"] = E.tau_esi_pm * E.tau_esi_unit.map(SEC)
+    E["sd_ln_k_esi"] = E.tau_esi_pm / E.tau_esi_value
+    E["extrapolated"] = E.method.str.startswith("Arrhenius")
+    return E.set_index("kuntze_label")
+
+
+def ahmed_esi_check(A=None, E=None):
+    """Printed Table 1 against the ESI figures: tau agrees to the printed digit, and every printed ± is the ESI ±
+    rounded up (never down)."""
+    A = load_ahmed() if A is None else A
+    E = load_ahmed_esi() if E is None else E
+    rows = []
+    for lab in A.index:
+        unit = SEC[A.loc[lab, "tau_unit"]]
+        dec = len(f"{A.loc[lab, 'tau_value']:g}".split(".")[1]) if "." in f"{A.loc[lab, 'tau_value']:g}" else 0
+        rows.append(dict(kuntze_label=lab, ahmed_compound=A.loc[lab, "ahmed_compound"], method=E.loc[lab, "method"],
+                         temperatures_C=E.loc[lab, "temperatures_C"], printed=A.loc[lab, "tau_reported"],
+                         esi_tau_s=E.loc[lab, "tau_esi_s"], esi_pm_s=E.loc[lab, "pm_esi_s"],
+                         tau_within_last_digit=abs(A.loc[lab, "tau_s"] - E.loc[lab, "tau_esi_s"]) <= 10 ** (-dec) * unit + 1e-9,
+                         printed_pm_over_esi_pm=A.loc[lab, "tau_pm"] * unit / E.loc[lab, "pm_esi_s"],
+                         table1_footnote_a=("a" in A.loc[lab, "footnote"].split(";")),
+                         pm_definition=E.loc[lab, "pm_definition"], note=E.loc[lab, "note"]))
+    return rows
+
+
 def kuntze_corrected(K=None, A=None):
     """Kuntze Table 2 with every footnote-f row replaced by its original in Ahmed 2017 (lambda list, tau, ±).
     Rows printed only in Kuntze keep the Kuntze values and carry no reported uncertainty."""
@@ -95,6 +126,12 @@ def kuntze_corrected(K=None, A=None):
             float(lam.split("/")[0]), float(lam.split("/")[-1]), A.loc[lab, "tau_s"], A.loc[lab, "sd_ln_k_reported"]]
         dec = len(f"{A.loc[lab, 'tau_value']:g}".split(".")[1]) if "." in f"{A.loc[lab, 'tau_value']:g}" else 0
         C.loc[lab, "tau_halfwidth_s"] = 0.5 * 10 ** (-dec) * SEC[A.loc[lab, "tau_unit"]]
+    E = load_ahmed_esi()
+    C["sd_ln_k_esi"] = np.nan
+    C["extrapolated"] = ""
+    for lab in E.index:
+        C.loc[lab, "sd_ln_k_esi"] = E.loc[lab, "sd_ln_k_esi"]
+        C.loc[lab, "extrapolated"] = "yes" if E.loc[lab, "extrapolated"] else "no"
     C["ln_k"] = -np.log(C.tau_s)
     C["sd_ln_k_rounding"] = C.tau_halfwidth_s / C.tau_s / sqrt(3)
     return C
@@ -152,6 +189,10 @@ def cycle(T, members, coeffs, lam_col):
         out["n_corners_with_pm"] = int(sum(np.isfinite(rep)))
         # linear propagation, ± read as 1 sd; only over corners that print a ±
         out["sd_I_ln_k_reported_pm"] = sqrt(sum((c * r) ** 2 for c, r in zip(coeffs, rep) if np.isfinite(r)))
+    if "sd_ln_k_esi" in T:
+        esi = [T.loc[m, "sd_ln_k_esi"] for m in members]
+        out["sd_I_ln_k_esi_pm"] = sqrt(sum((c * r) ** 2 for c, r in zip(coeffs, esi) if np.isfinite(r)))
+        out["n_corners_extrapolated_ahmed"] = int(sum(T.loc[m, "extrapolated"] == "yes" for m in members))
     return out
 
 
@@ -260,7 +301,8 @@ VERDICTS = [
     dict(cycle="C02", verdict="T1 confirmed", source="Ahmed 2017 Table 1 (cpd 2, 6, 1, 4); Kuntze 2022 reprints it",
          temperature="25 °C explicit (caption); base 2 and corner 1 Arrhenius from 50/60/70 °C (footnote a)",
          solvent="MeCN",
-         reason="all 4 corners match the curated rows; I_ln k 2.47 ± 0.12 (Ahmed ± as 1 sd), I_abs +0.023 eV; "
+         reason="all 4 corners match the curated rows; I_ln k 2.47 ± 0.12 (printed ± as 1 sd; ESI: Arrhenius half-range "
+                "or single-fit SE), I_abs +0.023 eV; corner 6 (258 s) was notably shorter on repetition months later (ESI); "
                 "Kuntze Table 2 swaps the tau of its 2-F and 3-F rows and prints 4-F optics for 3-F"),
     dict(cycle="C03", verdict="excluded", source="Ahmed 2017 Table 1 / Kuntze 2022 Table 2",
          temperature="25 °C", solvent="MeCN",
@@ -270,7 +312,8 @@ VERDICTS = [
          temperature="25 °C explicit (caption); base 3, A 9 and B 1 Arrhenius from 50/60/70 °C (footnote a)",
          solvent="MeCN",
          reason="all 4 corners match the curated rows; AB is 15.2 ± 0.1 s in the original, no unit error; I_ln k 7.41 "
-                "± 0.37 (dominated by base 430 ± 150 h, footnote b); I_abs +0.015 eV, below the integer-nm floor"),
+                "± 0.37 (printed ±; 0.35 with ESI values), dominated by base 430 ± 143 h, extrapolated from 60-70 °C per "
+                "Fig. S26; I_abs +0.015 eV, below the integer-nm floor"),
     dict(cycle="C05", verdict="T1 confirmed (60 °C)", source="Knie 2014 Table 4 (t1/2 exptl) + Table 1 (lambda)",
          temperature="60 °C explicit (Table 4, Fig. 5); lambda at 25 °C", solvent="MeCN",
          reason="all 4 corners match; Griffiths k = ln2/(t1/2 h x 3600) exactly; I_ln k -0.308, rounding sd 0.058; "
@@ -301,6 +344,7 @@ def main():
     corners = corner_audit(K, G, N)
     write(RESULTS / "primary_corner_audit.csv", corners)
     write(RESULTS / "kuntze_vs_ahmed.csv", kuntze_vs_ahmed(K_printed, A))
+    write(RESULTS / "ahmed_esi_check.csv", ahmed_esi_check(A))
     cyc = []
     for name, mem, co in kuntze_designs():
         src = sorted(set(K.loc[m, "tau_source"].split(" cpd")[0] for m in mem))
