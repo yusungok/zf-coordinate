@@ -50,3 +50,6 @@ BACKGROUND_KO.md에 6강, 실제 계산 문제, 해설, 최근 논문 읽는 순
 사용자가 제공한 PDF에서 필요한 표를 `data/primary/`에 전사했다(출처와 쪽은 그 폴더의 README). `python primary_audit.py`는 C02~C04, C07의 모서리를 원문 값과 대조하고, 원문 표 안에서 닫히는 사이클과 Averdunk 반복값 기반 C01 불확실성을 계산한다. 판정과 해석은 `results/session2b_primary_ko.md`에 있다.
 
 세션 2c에서 Ahmed 2017(Byadi Ref 22)과 Knie 2014를 추가했다. Ahmed 원표에서 Kuntze 2022 Table 2의 2-F/3-F 행이 잘못 실린 것으로 확인되어(`results/kuntze_vs_ahmed.csv`), Kuntze 계열 사이클은 `primary_audit.kuntze_corrected()`의 보정 표로 계산한다. 최종 판정: C01, C02, C04, C07 T1 confirmed; C05, C06 T1 confirmed (60 °C); C03 excluded.
+## 세션 3 (case study)
+
+`python case_study.py`는 Averdunk(반복값 기반 SE와 Welch df)와 Ahmed/Kuntze same-ring 사이클(주효과 분해 포함)을 원문 전사 표에서 계산해 `results/case_study_cycles.csv`를 쓴다. 정리와 최소 측정 제안은 `results/case_study_ko.md`에 있다.

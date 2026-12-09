@@ -3,6 +3,8 @@ Synthetic structures/values appear only here."""
 import unittest
 from math import isclose, log, sqrt
 
+import numpy as np
+
 from azo_map import contexts, map_azo
 from match_cycles import contrast_rank, evaluate
 from normalize_sources import averdunk_smiles, classify_duplicate, ln_k_from_half_life, parse_solvent
@@ -221,6 +223,42 @@ class PrimaryAudit(unittest.TestCase):
         self.assertAlmostEqual(self.summ["I_ln_k_from_replicates"], 0.5753, places=4)
         bad = sorted(r["compound"] for r in self.reps if not r["table1_consistent"])
         self.assertEqual(bad, ["4e", "4g", "4j", "4q"])
+
+
+class CaseStudy(unittest.TestCase):
+    """Session 3: two-scaffold case study (Averdunk replicates, Ahmed/Kuntze same-ring cycles)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from case_study import averdunk_cycle, averdunk_designs, averdunk_table, ahmed_same_ring
+        cls.A = averdunk_table()
+        cls.cyc = {name: averdunk_cycle(cls.A, m, c) for _, name, m, c in averdunk_designs()}
+        cls.designs = averdunk_designs()
+        cls.ahmed = ahmed_same_ring()
+
+    def test_c01_matches_replicate_audit(self):
+        from primary_audit import averdunk_replicates
+        _, summ = averdunk_replicates()
+        c01 = self.cyc["3,5-diMe: m-Me x m'-Me"]
+        self.assertAlmostEqual(c01["I_ln_k"], summ["I_ln_k_from_replicates"], places=12)
+        self.assertAlmostEqual(c01["se_I_ln_k"], summ["se_mean_based"], places=12)
+
+    def test_design_counts_and_temperature_guard(self):
+        kinds = [d[0] for d in self.designs]
+        self.assertEqual(kinds.count("position x group square"), 18)
+        self.assertEqual(kinds.count("two-site symmetric"), 2)
+        two6 = self.cyc["2,6-diMe: o-Me x o'-Me"]
+        self.assertTrue(np.isnan(two6["I_ln_k"]))
+        self.assertEqual(two6["thermal_temperature_C"], "20/40")
+        self.assertAlmostEqual(two6["I_abs_eV"], 1239.841984 * (1 / 347 - 2 / 351 + 1 / 329), places=9)
+
+    def test_ahmed_interaction_is_difference_of_amine_effects(self):
+        for r in self.ahmed:
+            self.assertAlmostEqual(r["I_ln_k"], r["amine_effect_ring_H"] - r["amine_effect_ring_F"], places=9)
+        c04 = self.ahmed[0]
+        self.assertAlmostEqual(c04["amine_effect_ring_H"], log(41.8 * 3600 / 15.2), places=9)
+        self.assertAlmostEqual(c04["amine_effect_ring_F"], log(430 / 72), places=9)
+        self.assertEqual(c04["n_corners_with_pm"], 4)
 
 
 if __name__ == "__main__":
