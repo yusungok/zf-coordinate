@@ -1,3 +1,3 @@
-doi,item,blocks,hosts_tried
-10.1039/C7CC07308A,"Ahmed, Siiskonen, Virkki, Priimagi, Chem. Commun. 2017, 53, 12520 (Byadi Ref 22): table of lambda and cis lifetime for 1-F, 2-F, 3-F and the pyrrolidine series, ESI kinetics",C02 verdict; magnitude of C04 and of the Kuntze same-ring cycles (2-F 60 h vs 430 h),not supplied (session 2b)
-"unverified (Knie et al., Chem. Eur. J. 2014)",ortho-fluoroazobenzene ester series: MeCN rate constants at 60 °C,"C05, C06 T1",not supplied; Bleger 2012 checked and does not contain them
+doi,item,blocks,status
+10.1039/C7CC07308A,"Ahmed, Siiskonen, Virkki, Priimagi, Chem. Commun. 2017, 53, 12520 (Byadi Ref 22), Table 1",C02 verdict; magnitude of C04 and of the Kuntze same-ring cycles (2-F 60 h vs 430 h),resolved (session 2c): supplied; data/primary/ahmed2017_table1.csv
+10.1002/chem.201404649,"Knie et al., Chem. Eur. J. 2014, 20, 16492, Tables 1 and 4","C05, C06 T1",resolved (session 2c): supplied; data/primary/knie2014_tables.csv

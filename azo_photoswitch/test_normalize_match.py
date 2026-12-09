@@ -1,7 +1,7 @@
 """Tests for unit handling, structure mapping, symmetry-aware design enumeration and error propagation.
 Synthetic structures/values appear only here."""
 import unittest
-from math import isclose, log
+from math import isclose, log, sqrt
 
 from azo_map import contexts, map_azo
 from match_cycles import contrast_rank, evaluate
@@ -161,9 +161,11 @@ class PrimaryAudit(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        from primary_audit import averdunk_replicates, corner_audit, load_gaur, load_kuntze
-        cls.K, cls.G = load_kuntze(), load_gaur()
-        cls.corners = corner_audit(cls.K, cls.G)
+        from primary_audit import (averdunk_replicates, corner_audit, kuntze_corrected, load_ahmed, load_gaur,
+                                   load_knie, load_kuntze)
+        cls.K_printed, cls.A, cls.G, cls.N = load_kuntze(), load_ahmed(), load_gaur(), load_knie()
+        cls.K = kuntze_corrected(cls.K_printed, cls.A)
+        cls.corners = corner_audit(cls.K, cls.G, cls.N)
         cls.reps, cls.summ = averdunk_replicates()
 
     def test_time_parsing(self):
@@ -178,11 +180,40 @@ class PrimaryAudit(unittest.TestCase):
 
     def test_c04_and_c07_from_primary(self):
         from primary_audit import cycle
+        c04_printed = cycle(self.K_printed, ["2-F", "2-pyr1", "1-F", "1-pyr"], [1, -1, -1, 1], "lambda1_nm")
+        self.assertAlmostEqual(c04_printed["I_ln_k"], log(72 * 42 * 3600 / (60 * 15)), places=9)
         c04 = cycle(self.K, ["2-F", "2-pyr1", "1-F", "1-pyr"], [1, -1, -1, 1], "lambda1_nm")
-        self.assertAlmostEqual(c04["I_ln_k"], log(72 * 42 * 3600 / (60 * 15)), places=9)
+        self.assertAlmostEqual(c04["I_ln_k"], log(72 * 41.8 * 3600 / (430 * 15.2)), places=9)
+        self.assertAlmostEqual(c04["sd_I_ln_k_reported_pm"],
+                               sqrt((150 / 430) ** 2 + (8 / 72) ** 2 + (1.3 / 41.8) ** 2 + (0.1 / 15.2) ** 2), places=9)
         G2 = self.G.assign(lambda1_nm=self.G.lambda1_nm_E.astype(float))
         c07 = cycle(G2, ["3c", "3a", "3d", "3b"], [1, -1, -1, 1], "lambda1_nm")
         self.assertAlmostEqual(c07["I_ln_k"], log(5 * 14.6 * 60 / (161 * 56)), places=9)
+
+    def test_kuntze_swaps_2f_3f_against_ahmed(self):
+        from primary_audit import kuntze_vs_ahmed
+        rows = {r["kuntze_label"]: r for r in kuntze_vs_ahmed(self.K_printed, self.A)}
+        self.assertEqual(sorted(l for l, r in rows.items() if not r["tau_agrees"]), ["2-F", "3-F"])
+        self.assertEqual(rows["2-F"]["kuntze_tau_equals_ahmed_of"], "3-F")
+        self.assertEqual(rows["3-F"]["kuntze_tau_equals_ahmed_of"], "2-F")
+        self.assertFalse(rows["3-F"]["lambda1_agrees"])
+        # every Ahmed compound has the structure of the Kuntze row it replaces (asserted inside kuntze_corrected)
+        self.assertEqual(self.K.loc["2-F", "tau_s"], 430 * 3600.0)
+
+    def test_c02_c05_c06_from_primary(self):
+        from primary_audit import cycle
+        c02 = cycle(self.K, ["3-F", "3-pyr1", "1-F", "1-pyr"], [1, -1, -1, 1], "lambda1_nm")
+        self.assertAlmostEqual(c02["I_ln_k"], log(258 * 41.8 * 3600 / (60.2 * 3600 * 15.2)), places=9)
+        self.assertAlmostEqual(c02["I_abs_eV"], 1239.841984 * (1 / 359 - 1 / 344 - 1 / 357 + 1 / 340), places=9)
+        c05 = cycle(self.N, ["F2-asym", "F2-ester-1", "F2-ester-2", "F2-diester"], [1, -1, -1, 1], "lambda1_nm")
+        self.assertAlmostEqual(c05["I_ln_k"], log(7 * 21 / (25 * 8)), places=9)
+        c06 = cycle(self.N, ["F4", "F4-ester", "F4-diester"], [1, -2, 1], "lambda1_nm")
+        self.assertAlmostEqual(c06["I_ln_k"], log(30 ** 2 / (92 * 15)), places=9)
+        # Griffiths k is ln2 / (Knie t1/2 in h * 3600) for every corner of C05/C06
+        knie = [c for c in self.corners if c["cycle"] in ("C05", "C06")]
+        self.assertEqual(len(knie), 7)
+        for c in knie:
+            self.assertAlmostEqual(c["ratio_curated_over_primary"], 1.0, places=5)
 
     def test_averdunk_sigma_is_population_sd(self):
         for r in self.reps:

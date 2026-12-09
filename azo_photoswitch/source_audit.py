@@ -149,6 +149,8 @@ def cycle_audit(rows):
     return out
 
 
+# Session-2 verdicts from the curated tables alone, before any primary article was read.
+# Superseded by primary_audit.VERDICTS (results/source_verdicts_session2b.csv).
 VERDICTS = {
     "C02": ("T2 unresolved", "Byadi subset 4 (Refs 5/22/23 군) 행; 원문 표를 읽지 못해 온도(RT vs 25 °C)와 λ band가 미확인이다."),
     "C03": ("T2 unresolved", "A 모서리 B052(488 nm)만 다른 세 모서리(341~357 nm)와 140 nm 떨어져 band 혼합 가능성이 I_abs = 1.23 eV를 지배하는데 band 표기가 없다."),
@@ -191,12 +193,14 @@ def averdunk_crosscheck():
     return rows
 
 
-# Updated after the user supplied the articles (session 2b, see primary_audit.py): only these remain unread.
+# Access log. Every source that blocked a verdict has since been supplied by the user (session 2b/2c);
+# the rows are kept as a record. Final verdicts: results/source_verdicts_session2b.csv (primary_audit.py).
 BLOCKED = [
-    dict(doi="10.1039/C7CC07308A", item="Ahmed, Siiskonen, Virkki, Priimagi, Chem. Commun. 2017, 53, 12520 (Byadi Ref 22): table of lambda and cis lifetime for 1-F, 2-F, 3-F and the pyrrolidine series, ESI kinetics",
-         blocks="C02 verdict; magnitude of C04 and of the Kuntze same-ring cycles (2-F 60 h vs 430 h)", hosts_tried="not supplied (session 2b)"),
-    dict(doi="unverified (Knie et al., Chem. Eur. J. 2014)", item="ortho-fluoroazobenzene ester series: MeCN rate constants at 60 °C",
-         blocks="C05, C06 T1", hosts_tried="not supplied; Bleger 2012 checked and does not contain them"),
+    dict(doi="10.1039/C7CC07308A", item="Ahmed, Siiskonen, Virkki, Priimagi, Chem. Commun. 2017, 53, 12520 (Byadi Ref 22), Table 1",
+         blocks="C02 verdict; magnitude of C04 and of the Kuntze same-ring cycles (2-F 60 h vs 430 h)",
+         status="resolved (session 2c): supplied; data/primary/ahmed2017_table1.csv"),
+    dict(doi="10.1002/chem.201404649", item="Knie et al., Chem. Eur. J. 2014, 20, 16492, Tables 1 and 4",
+         blocks="C05, C06 T1", status="resolved (session 2c): supplied; data/primary/knie2014_tables.csv"),
 ]
 
 
