@@ -1,0 +1,11 @@
+label,trans_smiles
+1-F,COc1ccc(/N=N/c2ccc(OC)cc2F)cc1
+2-F,COc1ccc(/N=N/c2c(F)cc(OC)cc2F)cc1
+1-pyr,COc1ccc(/N=N/c2ccc(OC)cc2N2CCCC2)cc1
+2-pyr1,COc1ccc(/N=N/c2c(F)cc(OC)cc2N2CCCC2)cc1
+1-pip,COc1ccc(/N=N/c2ccc(OC)cc2N2CCCCC2)cc1
+2-pip1,COc1ccc(/N=N/c2c(F)cc(OC)cc2N2CCCCC2)cc1
+1-dma,COc1ccc(/N=N/c2ccc(OC)cc2N(C)C)cc1
+2-dma1,COc1ccc(/N=N/c2c(F)cc(OC)cc2N(C)C)cc1
+azobenzene,c1ccc(/N=N/c2ccccc2)cc1
+dmeo-azobenzene,COc1ccc(/N=N/c2ccc(OC)cc2)cc1

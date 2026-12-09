@@ -53,3 +53,7 @@ BACKGROUND_KO.md에 6강, 실제 계산 문제, 해설, 최근 논문 읽는 순
 ## 세션 3 (case study)
 
 `python case_study.py`는 Averdunk(반복값 기반 SE와 Welch df)와 Ahmed/Kuntze same-ring 사이클(주효과 분해 포함)을 원문 전사 표에서 계산해 `results/case_study_cycles.csv`를 쓴다. 정리와 최소 측정 제안은 `results/case_study_ko.md`에 있다.
+
+## 세션 4 (DFT/MLIP hand-off 패키지)
+
+`digitize_ahmed_arrhenius.py`는 Ahmed 2017 ESI의 Arrhenius plot을 PDF에서 읽어 다시 fit한다 (`results/ahmed_arrhenius_refit.csv`). 사무실 PC(WSL2, ORCA + MLIP)로 넘기는 계획, 코드, 템플릿은 `handoff/`에 있다. 시작점은 `handoff/HANDOFF.md`이고, 계획(초안)은 `handoff/PLAN_ko.md`, 테스트는 `python -m pytest -q handoff/test_handoff.py`다.

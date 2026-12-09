@@ -1,0 +1,16 @@
+{
+ "smiles_list": [
+  "COc1ccc(/N=N/c2ccc(OC)cc2F)cc1",
+  "COc1ccc(/N=N/c2c(F)cc(OC)cc2F)cc1",
+  "COc1ccc(/N=N/c2ccc(OC)cc2N2CCCC2)cc1",
+  "COc1ccc(/N=N/c2c(F)cc(OC)cc2N2CCCC2)cc1",
+  "COc1ccc(/N=N/c2ccc(OC)cc2N2CCCCC2)cc1",
+  "COc1ccc(/N=N/c2c(F)cc(OC)cc2N2CCCCC2)cc1",
+  "COc1ccc(/N=N/c2ccc(OC)cc2N(C)C)cc1",
+  "COc1ccc(/N=N/c2c(F)cc(OC)cc2N(C)C)cc1",
+  "c1ccc(/N=N/c2ccccc2)cc1",
+  "COc1ccc(/N=N/c2ccc(OC)cc2)cc1"
+ ],
+ "device": "cpu",
+ "num_parallel": 1
+}

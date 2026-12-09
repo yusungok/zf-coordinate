@@ -274,5 +274,23 @@ class CaseStudy(unittest.TestCase):
         self.assertEqual(c04["n_corners_with_pm"], 4)
 
 
+class AhmedArrhenius(unittest.TestCase):
+    """Digitised Arrhenius points (ESI Figs. S22-S35) must reproduce the ESI lifetimes."""
+
+    def test_refit_reproduces_esi(self):
+        import csv as _csv
+        from digitize_ahmed_arrhenius import ROOT, refit
+        rows = list(_csv.DictReader(open(ROOT / "data/primary/ahmed2017_arrhenius_points.csv", encoding="utf-8")))
+        esi = {r["ahmed_compound"]: r for r in _csv.DictReader(open(ROOT / "data/primary/ahmed2017_esi.csv", encoding="utf-8"))}
+        for cpd, tol in (("1", 0.002), ("2", 0.002), ("3", 0.002), ("9", 0.002), ("5", 0.06)):  # 5 is a raster figure
+            pts = [(float(r["inv_T_1e3_per_K"]), float(r["ln_k_per_s"])) for r in rows if r["ahmed_compound"] == cpd]
+            f = refit(pts)
+            self.assertAlmostEqual(f["tau_25C_h"] / float(esi[cpd]["tau_esi_value"]), 1.0, delta=tol)
+            if cpd != "5":  # ESI ± is close to the ±1 SE band of the mean regression line at 25 °C
+                self.assertAlmostEqual(f["tau_half_range_1se_h"] / float(esi[cpd]["tau_esi_pm"]), 1.0, delta=0.1)
+        t3 = sorted(round(1 / float(r["inv_T_1e3_per_K"]) * 1e3 - 273.15) for r in rows if r["ahmed_compound"] == "3")
+        self.assertEqual(t3, [60, 65, 70])
+
+
 if __name__ == "__main__":
     unittest.main()

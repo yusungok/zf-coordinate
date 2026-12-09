@@ -1,0 +1,15 @@
+label,stage,smiles,inchikey,R1,R2,R3,R4,tau_25C_s,ln_k_25C,dG_act_25C_kJ,sd_ln_k_esi,extrapolated_from_arrhenius,tau_source,Ea_kJ,dH_act_kJ,dS_act_J_molK,solvent,lambda_listed_nm
+1-F,P,COc1ccc(c(F)c1)N=Nc1ccc(OC)cc1,KCELMVPCQGEXSY-UHFFFAOYSA-N,F,H,H,H,150480,-11.9216,102.577,0.0298951,yes,Ahmed 2017 Table 1 cpd 1,94.7781,92.0098,-35.397,acetonitrile,357/432
+2-F,P,COc1cc(F)c(c(F)c1)N=Nc1ccc(OC)cc1,FRQFIKROHPFMNA-UHFFFAOYSA-N,F,F,H,H,1.548e+06,-14.2525,108.355,0.331404,yes,Ahmed 2017 Table 1 cpd 3,93.2888,90.4777,-59.9152,acetonitrile,350/432
+1-pyr,P,COc1ccc(c(N9CCCC9)c1)N=Nc1ccc(OC)cc1,LBHSOQNXLIPRNY-UHFFFAOYSA-N,pyr,H,H,H,15.2,-2.7213,79.77,0.00602599,no,Ahmed 2017 Table 1 cpd 4,,,,acetonitrile,340/462
+2-pyr1,P,COc1cc(F)c(c(N9CCCC9)c1)N=Nc1ccc(OC)cc1,WUGIHRZINUGUFO-UHFFFAOYSA-N,pyr,F,H,H,259200,-12.4654,103.925,0.103608,yes,Ahmed 2017 Table 1 cpd 9,96.053,93.2847,-35.6401,acetonitrile,335/411/454
+1-pip,P,COc1ccc(c(N9CCCCC9)c1)N=Nc1ccc(OC)cc1,BEAHZOKJZFMYID-UHFFFAOYSA-N,pip,H,H,H,32760,-10.397,98.7977,0.0265965,yes,Ahmed 2017 Table 1 cpd 5,90.5697,87.8027,-36.4846,acetonitrile,341/402
+2-pip1,P,COc1cc(F)c(c(N9CCCCC9)c1)N=Nc1ccc(OC)cc1,CMFBDDAKDJEFRG-UHFFFAOYSA-N,pip,F,H,H,1.602e+06,-14.2868,108.44,,,Kuntze 2022 Table 2,,,,acetonitrile,337/381/453
+1-dma,P,COc1ccc(c(N(C)C)c1)N=Nc1ccc(OC)cc1,VJZATCSTKKRBRP-UHFFFAOYSA-N,dma,H,H,H,219,-5.38907,86.3833,,,Kuntze 2022 Table 2,,,,acetonitrile,341/415/449
+2-dma1,P,COc1cc(F)c(c(N(C)C)c1)N=Nc1ccc(OC)cc1,LGKPFQPDZOCWFZ-UHFFFAOYSA-N,dma,F,H,H,1.0296e+06,-13.8447,107.344,,,Kuntze 2022 Table 2,,,,acetonitrile,337/390/449
+3-F,X,COc1ccc(c(F)c1)N=Nc1c(F)cc(OC)cc1,YOURJNHFWODSEV-UHFFFAOYSA-N,F,H,F,H,216720,-12.2864,103.481,0.00823269,yes,Ahmed 2017 Table 1 cpd 2,95.0659,92.2976,-37.4595,acetonitrile,359/432
+3-pyr1,X,COc1ccc(c(N9CCCC9)c1)N=Nc1c(F)cc(OC)cc1,UZVSHFDYBZNSQX-UHFFFAOYSA-N,pyr,H,F,H,258,-5.55296,86.7896,0.0954974,no,Ahmed 2017 Table 1 cpd 6,,,,acetonitrile,344/479
+3-pip1,X,COc1ccc(c(N9CCCCC9)c1)N=Nc1c(F)cc(OC)cc1,QUPPUIPQCKIWNG-UHFFFAOYSA-N,pip,H,F,H,18000,-9.79813,97.3132,,,Kuntze 2022 Table 2,,,,acetonitrile,349/411/447
+3-dma1,X,COc1ccc(c(N(C)C)c1)N=Nc1c(F)cc(OC)cc1,YNVSOTWUODBRTR-UHFFFAOYSA-N,dma,H,F,H,165,-5.10595,85.6815,,,Kuntze 2022 Table 2,,,,acetonitrile,346/436/456
+azobenzene,B,c1ccc(cc1)N=Nc1ccccc1,,,,,,,,,,,,,,,acetonitrile,
+dmeo-azobenzene,B,COc1ccc(cc1)N=Nc1ccc(OC)cc1,,,,,,,,,,,,,,,acetonitrile,
