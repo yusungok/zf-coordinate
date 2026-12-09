@@ -1,0 +1,7 @@
+cycle,stage,base,A,B,AB,I_ln_k_exp,ddG_kJ_exp,amine_effect_ring_H,amine_effect_ring_F,note
+C04,P,2-F,2-pyr1,1-F,1-pyr,7.41317,-18.3769,9.20029,1.78712,"same ring, F->pyr x F->H"
+same-ring pip,P,2-F,2-pip1,1-F,1-pip,1.55891,-3.86447,1.52462,-0.0342891,"same ring, F->pip x F->H"
+same-ring dma,P,2-F,2-dma1,1-F,1-dma,6.12472,-15.1829,6.53251,0.407793,"same ring, F->dma x F->H"
+cross-ring pyr,X,3-F,3-pyr1,1-F,1-pyr,2.46689,-6.11531,9.20029,6.7334,"amine on ring A, ring B ortho F vs H"
+cross-ring pip,X,3-F,3-pip1,1-F,1-pip,-0.963613,2.38875,1.52462,2.48823,"amine on ring A, ring B ortho F vs H"
+cross-ring dma,X,3-F,3-dma1,1-F,1-dma,-0.647902,1.60612,6.53251,7.18042,"amine on ring A, ring B ortho F vs H"
