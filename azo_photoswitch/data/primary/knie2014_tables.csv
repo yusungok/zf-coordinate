@@ -1,0 +1,8 @@
+compound,griffiths_row,smiles,lambda_pipi_E_nm,lambda_npi_E_nm,t_half_exptl_h_60C,t_half_theory_h_60C,page
+F2-asym,G031,Fc1cccc(F)c1N=Nc1ccccc1,309,451,25,0.3,p16494 Table 1; p16497 Table 4
+F2-ester-1,G040,CCOC(=O)c1cc(F)c(N=Nc2ccccc2)c(F)c1,316,456,7,0.001,p16494 Table 1; p16497 Table 4
+F2-ester-2,G036,CCOC(=O)c1ccc(N=Nc2c(F)cccc2F)cc1,316,453,21,1.4,p16494 Table 1; p16497 Table 4
+F2-diester,G039,CCOC(=O)c1ccc(N=Nc2c(F)cc(C(=O)OCC)cc2F)cc1,320,460,8,0.003,p16494 Table 1; p16497 Table 4
+F4,G032,Fc1cccc(F)c1N=Nc1c(F)cccc1F,305,456,92,16.9,p16494 Table 1; p16497 Table 4
+F4-ester,G038,CCOC(=O)c1cc(F)c(N=Nc2c(F)cccc2F)c(F)c1,310,460,30,0.02,p16494 Table 1; p16497 Table 4
+F4-diester,G037,CCOC(=O)c1cc(F)c(N=Nc2c(F)cc(C(=O)OCC)cc2F)c(F)c1,314,469,15,0.1,p16494 Table 1; p16497 Table 4

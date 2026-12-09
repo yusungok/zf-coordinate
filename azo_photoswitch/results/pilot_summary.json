@@ -1,0 +1,49 @@
+{
+  "square_dependence": {
+    "n_squares": 18,
+    "n_molecules": 12,
+    "rank": 6,
+    "frac_pairs_sharing_molecule": 0.8235294117647058,
+    "max_abs_error_corr": 0.982919179600831,
+    "mean_abs_error_corr": 0.2612019824974716
+  },
+  "fourth_corner": {
+    "square_MAE_abs_eV": 0.03176833333333334,
+    "square_MAE_lnk": 0.30824216666666665,
+    "n_squares": 18,
+    "twoway_LOO_MAE_abs": 0.022970684102398737,
+    "twoway_LOO_max_abs": 0.05629803741261652,
+    "position_mean_LOO_MAE_abs": 0.014782291399105954,
+    "twoway_LOO_errors_abs": {
+      "o-Me": 0.0391,
+      "o-Et": 0.0255,
+      "o-iPr": -0.0083,
+      "o-tBu": -0.0563,
+      "m-Me": -0.0171,
+      "m-Et": -0.0102,
+      "m-iPr": 0.0169,
+      "m-tBu": 0.0104,
+      "p-Me": -0.022,
+      "p-Et": -0.0153,
+      "p-iPr": -0.0086,
+      "p-tBu": 0.0459
+    },
+    "twoway_LOO_MAE_lnk": 0.2230852742085497,
+    "twoway_LOO_max_lnk": 0.40483343739353295,
+    "position_mean_LOO_MAE_lnk": 0.1526237664242697,
+    "twoway_LOO_errors_lnk": {
+      "o-Me": 0.3985,
+      "o-Et": -0.1257,
+      "o-iPr": 0.0946,
+      "o-tBu": -0.3674,
+      "m-Me": -0.0367,
+      "m-Et": 0.1677,
+      "m-iPr": -0.4048,
+      "m-tBu": 0.2739,
+      "p-Me": -0.3618,
+      "p-Et": -0.042,
+      "p-iPr": 0.3102,
+      "p-tBu": 0.0936
+    }
+  }
+}

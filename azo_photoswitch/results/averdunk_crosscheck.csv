@@ -1,0 +1,12 @@
+quantity,value,formula,note
+"I_ln_k (3,5-diMe, base 4a, A 4f x2, AB 4p)",0.577060892068066,ln(t_4f^2 / (t_4a * t_4p)),thermal_C = 20 for all three in kit copy
+sd if ± = 1 sd of t1/2,0.08381913451887177,sqrt((s_4p/t_4p)^2 + 4 (s_4f/t_4f)^2 + (s_4a/t_4a)^2),"independent errors, first-order decay, linearised dln t = dt/t"
+variance share 4a,0.016281350805049645,,
+variance share 4f,0.9235189353361436,,
+variance share 4p,0.06019971385880675,,
+sd if ± = 95% half-width,0.04276486455044478,sd(1 sd case)/1.96,
+z (± = 1 sd),6.884596165069462,,
+I_abs_eV,-0.03062598560724572,E(4p) - 2E(4f) + E(4a),"347, 347, 350 nm"
+mean t1/2 ortho+meta mono (h),100.3375,4b-4i,search-snippet level: article text says ~100 h
+mean t1/2 para mono (h),50.825,4j-4m,search-snippet level: article text says ~50 h
+rows at 40 °C in kit copy,3.0,4n;4o;4q,"matches user-cited Table 1 footnote (4n, 4o, 4q)"

@@ -1,0 +1,9 @@
+compound,heterocycle,amine,ortho2,lambda1_nm_E,k_1e-4_per_min,k_footnote,t_half_reported,t_half_footnote,page
+1b,"3,5-dimethylisoxazole",pip,H,316,7.2,d,16.1 h,d,p6543 Table 1
+1c,"3,5-dimethylisoxazole",mor,H,319,4.1,d,1.2 d,d,p6543 Table 1
+1e,"3,5-dimethylisoxazole",pip,F,310,0.1,d,47.8 d,d,p6543 Table 1
+1f,"3,5-dimethylisoxazole",mor,F,304,0.043,d,112.3 d,d,p6543 Table 1
+3a,N-methylpyrrole,pyr,H,361,13000,e,5 min,e,p6543 Table 1
+3b,N-methylpyrrole,pip,H,377,43.0,e,161 min,e,p6543 Table 1
+3c,N-methylpyrrole,pyr,F,362,120,d,56 min,d,p6543 Table 1
+3d,N-methylpyrrole,pip,F,365,7.9,d,14.6 h,d,p6543 Table 1

@@ -1,0 +1,9 @@
+ahmed_compound,kuntze_label,esi_figure,method,temperatures_C,tau_esi_value,tau_esi_pm,tau_esi_unit,pm_definition,note
+1,1-F,S22,Arrhenius extrapolation,50;60;70,41.8195,1.2502,h,(max-min)/2 of tau from the Arrhenius error limits,
+2,3-F,S24,Arrhenius extrapolation,50;60;70,60.2233,0.4958,h,(max-min)/2 of tau from the Arrhenius error limits,
+3,2-F,S26,Arrhenius extrapolation,60;65;70,430.7538,142.7535,h,(max-min)/2 of tau from the Arrhenius error limits,"temperatures read from the 1/T positions in Fig. S26 (2.914, 2.958, 3.003 x 1e-3 K-1); ESI text says 50/60/70 °C"
+4,1-pyr,S27,direct 25 °C,25,0.2539,0.00153,min,standard error of a single exponential fit,fitted curve deviates visibly from the trace (adj. R2 0.983)
+5,1-pip,S30,Arrhenius extrapolation,50;60;70,9.0839,0.2416,h,(max-min)/2 of tau from the Arrhenius error limits,main Table 1 omits footnote a for this compound
+6,3-pyr1,S32,direct 25 °C,25,258.84659,24.71917,s,standard error of a single exponential fit,"ESI: repetition after a few months gave notably shorter lifetimes (same batch, humidity suspected)"
+7,3-pyr2,S33,direct 25 °C,25,0.02021,0.000115465,min,standard error of a single exponential fit,"ESI: repetition after a few months gave notably shorter lifetimes (same batch, humidity suspected)"
+9,2-pyr1,S35,Arrhenius extrapolation,50;60;70,72.0463,7.4646,h,(max-min)/2 of tau from the Arrhenius error limits,
