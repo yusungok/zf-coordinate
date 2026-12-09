@@ -44,3 +44,7 @@ BACKGROUND_KO.md에 6강, 실제 계산 문제, 해설, 최근 논문 읽는 순
 ## 세션 2 (primary-source audit)
 
 `python source_audit.py`는 C02~C07과 Averdunk C01을 원 저장값(`value_orig`, `unit_orig`)에서 다시 계산하고 `results/c04_corner_audit.csv`, `source_audit_session2.csv`, `averdunk_crosscheck.csv`, `blocked_sources.csv`를 쓴다. 해석과 판정은 `results/session2_audit_ko.md`에 있다. 이 환경에서는 원문 접근이 막혀 여섯 후보 모두 T2 unresolved로 남았다.
+
+## 세션 2b (원문 대조)
+
+사용자가 제공한 PDF에서 필요한 표를 `data/primary/`에 전사했다(출처와 쪽은 그 폴더의 README). `python primary_audit.py`는 C02~C04, C07의 모서리를 원문 값과 대조하고, 원문 표 안에서 닫히는 사이클과 Averdunk 반복값 기반 C01 불확실성을 계산한다. 판정과 해석은 `results/session2b_primary_ko.md`에 있다.

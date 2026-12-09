@@ -1,5 +1,7 @@
 # 세션 2: C02~C07 primary-source audit와 Averdunk 대조
 
+> **2026-12-09 갱신:** 사용자가 제공한 원문으로 다시 판정했다. 최종 판정은 `session2b_primary_ko.md`를 본다(C01·C04·C07 T1 confirmed, C03 excluded, C02·C05·C06 T2 unresolved). 아래는 원문 없이 한 1차 판정의 기록이다.
+
 작성 2026-12-08. 입력은 세션 1과 같다(Griffiths e30d682, Byadi 44c0d59 "Full set", 키트 `averdunk_table1.csv`). 계산은 `source_audit.py`가 정규화 열이 아니라 `value_orig`/`unit_orig`에서 다시 한다. 산출물: `c04_corner_audit.csv`, `source_audit_session2.csv`, `averdunk_crosscheck.csv`, `blocked_sources.csv`. 테스트 23개 통과.
 
 ## 0. 결론

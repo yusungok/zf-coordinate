@@ -1,0 +1,17 @@
+compound,R1,R2,R3,R4,lambda_nm_listed,tau_reported,footnote_f_previously_published_ref42,page
+1-F,F,H,H,H,357/432,42 h,y,p162 Table 2
+2-F,F,F,H,H,350/432,60 h,y,p162 Table 2
+3-F,F,H,F,H,343/435,430 h,y,p162 Table 2
+1-pyr,pyr,H,H,H,340/430/462,15 s,y,p162 Table 2
+1-pip,pip,H,H,H,341/402/449,9.1 h,y,p162 Table 2
+1-dma,dma,H,H,H,341/415/449,219 s,n,p162 Table 2
+2-pyr1,pyr,F,H,H,335/411/454,72 h,y,p162 Table 2
+2-pip1,pip,F,H,H,337/381/453,445 h,n,p162 Table 2
+2-dma1,dma,F,H,H,337/390/449,286 h,n,p162 Table 2
+3-pyr1,pyr,H,F,H,344/479,258 s,y,p162 Table 2
+3-pip1,pip,H,F,H,349/411/447,5 h,n,p162 Table 2
+3-dma1,dma,H,F,H,346/436/456,165 s,n,p162 Table 2
+2-pip2,pip,pip,H,H,380,10 min,n,p162 Table 2
+2-dma2,dma,dma,H,H,389,0.4 s,n,p162 Table 2
+3-pyr2,pyr,H,pyr,H,488/514,1.2 s,y,p162 Table 2
+3-pip2,pip,H,pip,H,336/434,59 min,n,p162 Table 2

@@ -191,17 +191,12 @@ def averdunk_crosscheck():
     return rows
 
 
+# Updated after the user supplied the articles (session 2b, see primary_audit.py): only these remain unread.
 BLOCKED = [
-    dict(doi="10.1186/s13321-025-00993-7", item="Byadi et al. 2025: 'Data collection and curation' + reference list entries 5, 22, 23",
-         blocks="C02, C03, C04, C07 primary identification", hosts_tried="doi.org, link.springer.com, jcheminf.biomedcentral.com, pmc (PMC11963326), europepmc, chemrxiv (2024-4csd3), api.semanticscholar.org"),
-    dict(doi="10.1007/s43630-021-00145-4", item="Kuntze et al. 2022 PPS 21:159: half-life/absorption table, experimental temperature statement, SI",
-         blocks="C02-C04 T1 (if confirmed as Ref 5/22/23)", hosts_tried="link.springer.com, jyx.jyu.fi, researchportal.tuni.fi"),
-    dict(doi="10.1021/acs.joc.2c00088", item="J. Org. Chem. 2022 azoheteroarene (ortho cyclic amine) table, DMSO t1/2 and temperature",
-         blocks="C07 T1 (candidate source only)", hosts_tried="pubs.acs.org"),
-    dict(doi="10.1021/ja310323y", item="Bleger et al. 2012 JACS 134:20597, SI kinetics table (60 °C MeCN rates?) and lambda bands",
-         blocks="C05, C06 T1 (candidate source only)", hosts_tried="pubs.acs.org, dare.uva.nl"),
-    dict(doi="10.1002/anie.8543657", item="Averdunk & Wegner 2026 Angew. Chem. Table 1 + footnotes (definition of ±, n replicates, 20 °C vs RT), SI kinetics",
-         blocks="C01 independent value check and ± definition", hosts_tried="onlinelibrary.wiley.com, pmc (PMC13749359), pubmed"),
+    dict(doi="10.1039/C7CC07308A", item="Ahmed, Siiskonen, Virkki, Priimagi, Chem. Commun. 2017, 53, 12520 (Byadi Ref 22): table of lambda and cis lifetime for 1-F, 2-F, 3-F and the pyrrolidine series, ESI kinetics",
+         blocks="C02 verdict; magnitude of C04 and of the Kuntze same-ring cycles (2-F 60 h vs 430 h)", hosts_tried="not supplied (session 2b)"),
+    dict(doi="unverified (Knie et al., Chem. Eur. J. 2014)", item="ortho-fluoroazobenzene ester series: MeCN rate constants at 60 °C",
+         blocks="C05, C06 T1", hosts_tried="not supplied; Bleger 2012 checked and does not contain them"),
 ]
 
 

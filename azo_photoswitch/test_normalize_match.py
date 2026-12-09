@@ -156,5 +156,41 @@ class SourceAudit(unittest.TestCase):
         self.assertAlmostEqual(av["sd if ± = 1 sd of t1/2"], 0.08382, places=5)
 
 
+class PrimaryAudit(unittest.TestCase):
+    """Session 2b: cycles recomputed from transcribed primary tables (data/primary)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from primary_audit import averdunk_replicates, corner_audit, load_gaur, load_kuntze
+        cls.K, cls.G = load_kuntze(), load_gaur()
+        cls.corners = corner_audit(cls.K, cls.G)
+        cls.reps, cls.summ = averdunk_replicates()
+
+    def test_time_parsing(self):
+        from primary_audit import parse_time
+        self.assertEqual(parse_time("5h"), (18000.0, 1800.0))
+        self.assertEqual(parse_time("0.4 s"), (0.4, 0.05))
+        self.assertEqual(parse_time("112.3 d")[0], 112.3 * 86400)
+
+    def test_structures_match_curated_rows_except_b052(self):
+        bad = [(c["cycle"], c["curated_row"]) for c in self.corners if c.get("structure_match") is not True]
+        self.assertEqual(sorted(set(r for _, r in bad)), ["B052"])
+
+    def test_c04_and_c07_from_primary(self):
+        from primary_audit import cycle
+        c04 = cycle(self.K, ["2-F", "2-pyr1", "1-F", "1-pyr"], [1, -1, -1, 1], "lambda1_nm")
+        self.assertAlmostEqual(c04["I_ln_k"], log(72 * 42 * 3600 / (60 * 15)), places=9)
+        G2 = self.G.assign(lambda1_nm=self.G.lambda1_nm_E.astype(float))
+        c07 = cycle(G2, ["3c", "3a", "3d", "3b"], [1, -1, -1, 1], "lambda1_nm")
+        self.assertAlmostEqual(c07["I_ln_k"], log(5 * 14.6 * 60 / (161 * 56)), places=9)
+
+    def test_averdunk_sigma_is_population_sd(self):
+        for r in self.reps:
+            self.assertAlmostEqual(r["sd_ddof0"], r["sigma_printed"], delta=0.011)
+        self.assertAlmostEqual(self.summ["I_ln_k_from_replicates"], 0.5753, places=4)
+        bad = sorted(r["compound"] for r in self.reps if not r["table1_consistent"])
+        self.assertEqual(bad, ["4e", "4g", "4j", "4q"])
+
+
 if __name__ == "__main__":
     unittest.main()
